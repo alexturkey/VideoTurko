@@ -158,7 +158,7 @@ See `docs/SIK_HATALAR.md` (numbered). Top ones: DLL not found (do not start `sd-
 
 Quality gate and motion: This gate does not check motion consistency (object scale or position jumps): watch the whole video before accepting it. The 209 recipe (runs F209b/F209V2): stage 1 margin 1, EMBED_CUT, DROP_QUEUED, EVICT_PAST, ATTN and QKV set-out, QKV/MLP chunk 64; stage 2 margin 256, VAE margin 256, cut cache 100 MB, no tiling fallback, VAE embed cut [read: `uret.ps1`]. 209 is the longest length watched in full and found smooth [user-reported, 2026-11-19, video watched in full; file: F209V2 output, 8.708 s].
 
-Local engine zip check: since the release, a local zip is checked against the sha256 pinned in `kur.ps1` (a `.sha256` file beside the zip is ignored), so it must be the release zip; for your own build set `VT_MOTOR_SHA256` / `VT_CUDA_SHA256` to its sha256 first [read: `scripts/kur.ps1`]. A wrong sha256 stops with exit 1. [measured before the release: 5 scenarios with the sidecar path; evidence kept by the authors, not in this repo]
+Local engine zip: it must be the release zip (its sha256 is pinned in `kur.ps1`; own builds: `VT_MOTOR_SHA256` / `VT_CUDA_SHA256`); details in `docs/AGENTS_EK.md`.
 
 ## Exit codes and success criteria
 `kur.ps1` exit codes [read from the script, checked with grep; the license and engine-zip cases were measured]: 0 READY, 1 error (download, sha256 or check failed), 2 user input needed (license not accepted or cannot be asked non-interactively; no release yet or a wrong `-MotorZip`/`-CudaZip`), 3 hardware or disk insufficient, 4 DURDU (stopped by the `DUR` file).

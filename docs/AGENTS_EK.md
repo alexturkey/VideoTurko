@@ -22,3 +22,6 @@ RTX 20/30/40 cards (7.x-8.x): one RTX 4070 Ti ran the release engine with the `f
 
 ## When your user wants to report a run (local, Colab, cloud)
 Write the environment and the card as `nvidia-smi` prints it (with memory size). A default run (640x384, up to 209 frames, 6 steps, cfg 1, seed 42, repo scripts) is a row in the table of `docs/KART_PROFILLERI.md`; anything changed is an entry under "Community experiments" there, starting with a "What changed" line. Read the notes at the top of that file and `CONTRIBUTING.md`; label every number; never put Drive paths, notebook links, tokens or account names in the PR; never raise the quality settings or lower them to match another card.
+
+## Local engine zip check
+Local engine zip check: since the release, a local zip is checked against the sha256 pinned in `kur.ps1` (a `.sha256` file beside the zip is ignored), so it must be the release zip; for your own build set `VT_MOTOR_SHA256` / `VT_CUDA_SHA256` to its sha256 first [read: `scripts/kur.ps1`]. A wrong sha256 stops with exit 1. [measured before the release: 5 scenarios with the sidecar path; evidence kept by the authors, not in this repo]
