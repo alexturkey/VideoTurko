@@ -1,5 +1,7 @@
 <!-- One language is enough (English or Turkish); a maintainer adds the other. Tek dil yeter. Draft is fine. Taslak PR olur. -->
 
+Our target for a first reply is 7 days; it is a goal, not a commitment. / İlk yanıt hedefimiz 7 gün; hedeftir, taahhüt değil.
+
 ## What changes / Ne değişiyor
 <!-- 1-3 sentences / 1-3 cümle -->
 
