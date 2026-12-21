@@ -442,8 +442,8 @@ class ZamanlanmisTarama(unittest.TestCase):
         simdi = datetime.datetime(2026, 12, 23, tzinfo=datetime.timezone.utc)
         self.assertEqual(self.secilen([pr_kaydi(49, '2026-12-07T15:36:01Z'), pr_kaydi(50, '2026-12-22T10:00:00Z')], simdi), [50])
 
-    def test_is_akisi_tavan_ve_ikinci_kez(self):
-        """karsilama.yml'nin run blogu sahte `gh` ile kosar: kosu basina 3 yorum, isaretli konuya yazmaz, dis metin calismaz."""
+    def akisi_kos(self, numaralar, ek_kurallar=''):
+        """karsilama.yml'nin run blogunu sahte `gh` ile kosar; (cikis, stderr, POST edilen yollar, dis metin calisti mi)."""
         bash = 'C:/Program Files/Git/bin/bash.exe' if os.name == 'nt' else shutil.which('bash')
         if not bash or not os.path.exists(bash):
             self.skipTest('bash yok')
@@ -453,10 +453,11 @@ class ZamanlanmisTarama(unittest.TestCase):
         blok = '\n'.join(s[10:] for s in blok.split('\n'))
         simdi = datetime.datetime.now(datetime.timezone.utc)
         zaman = simdi.strftime('%Y-%m-%dT%H:%M:%SZ')
-        liste = [pr_kaydi(n, zaman, title='$(touch SIZDI)', body='`touch SIZDI`') for n in (1, 2, 3, 4, 5)]
+        liste = [pr_kaydi(n, zaman, title='$(touch SIZDI)', body='`touch SIZDI`') for n in numaralar]
         sahte = (
             'gh() {\n'
             '  case "$*" in\n'
+            + ek_kurallar +
             '    *"-X POST"*) echo "$4" >> gonderilen.txt ;;\n'
             '    *"/pulls?"*) cat liste.json ;;\n'
             '    *"issues/1/comments"*) echo "<!-- vt-karsilama -->" ;;\n'
@@ -475,11 +476,31 @@ class ZamanlanmisTarama(unittest.TestCase):
             env = dict(os.environ, GITHUB_EVENT_NAME='schedule', GITHUB_REPOSITORY='alexturkey/VideoTurko',
                        RUNNER_TEMP='.', GERCEK_PY=sys.executable.replace('\\', '/'))
             r = subprocess.run([bash, '--noprofile', '--norc', '-eo', 'pipefail', 'kos.sh'], cwd=d, env=env, capture_output=True, timeout=120)
-            self.assertEqual(r.returncode, 0, r.stderr.decode('utf-8', 'replace'))
-            with open(os.path.join(d, 'gonderilen.txt'), encoding='utf-8') as f:
-                gonderilen = f.read().split()
-            self.assertEqual(gonderilen, ['repos/alexturkey/VideoTurko/issues/%d/comments' % n for n in (2, 3, 4)])
-            self.assertFalse(os.path.exists(os.path.join(d, 'SIZDI')))
+            gonderilen = []
+            if os.path.exists(os.path.join(d, 'gonderilen.txt')):
+                with open(os.path.join(d, 'gonderilen.txt'), encoding='utf-8') as f:
+                    gonderilen = f.read().split()
+            return (r.returncode, r.stderr.decode('utf-8', 'replace'), gonderilen,
+                    os.path.exists(os.path.join(d, 'SIZDI')))
+
+    def yollar(self, *numaralar):
+        return ['repos/alexturkey/VideoTurko/issues/%d/comments' % n for n in numaralar]
+
+    def test_is_akisi_tavan_ve_ikinci_kez(self):
+        """Kosu basina 3 yorum, isaretli konuya yazmaz, dis metin calismaz."""
+        rc, hata, gonderilen, sizdi = self.akisi_kos((1, 2, 3, 4, 5))
+        self.assertEqual(rc, 0, hata)
+        self.assertEqual(gonderilen, self.yollar(2, 3, 4))
+        self.assertFalse(sizdi)
+
+    def test_is_akisi_tek_konunun_hatasi_otekileri_durdurmaz(self):
+        """#2 yorum listesi okunamaz (yorum atilmaz), #3 yazma duser (tavandan sayilir); #4 ve #5 islenir, kosu kirmizi biter."""
+        rc, hata, gonderilen, _ = self.akisi_kos(
+            (1, 2, 3, 4, 5, 6),
+            '    *"-X POST"*"issues/3/comments"*) echo "$4" >> gonderilen.txt; return 1 ;;\n'
+            '    *"--paginate"*"issues/2/comments"*) return 1 ;;\n')
+        self.assertEqual(rc, 1, hata)
+        self.assertEqual(gonderilen, self.yollar(3, 4, 5))
 
 
 if __name__ == '__main__':

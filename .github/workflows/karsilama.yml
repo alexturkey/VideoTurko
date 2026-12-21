@@ -8,6 +8,8 @@
 #  - Kosullar: yalniz BASLANGIC tarihinden sonra ve son PENCERE_GUN gun icinde acilan PR (birlesmis olsa da); kosu basina en cok
 #    TAVAN yorum; ayni konuya ikinci kez yazilmaz (github-actions[bot] yorumlarinda gizli isaret aranir; yorum listesi okunamazsa
 #    yorum atilmaz); kosu suresi (5 dk) araliktan kisa, iki zamanlanmis kosu ust uste binmez.
+#  - Bir konudaki hata otekileri durdurmaz; kosu sonunda kirmizi biter. Basarisiz yazma denemesi de tavandan sayilir
+#    (yorum gitmis olabilir); BEDEL: TAVAN kadar konuda kalici yazma hatasi varsa siradakiler bekler (kosu kirmizi, gorunur).
 #  - PR kodu ASLA getirilmez: checkout'ta `ref`, `repository`, `token` YOK, yalniz scripts/karsilama.py seyrek (sparse) alinir,
 #    kimlik bilgisi diske yazilmaz.
 #  - `permissions` en dar: contents: read, issues: write, pull-requests: write (yorum atmak icin; baska yazma izni yok).
@@ -58,27 +60,46 @@ jobs:
             OLAYLAR=("$GITHUB_EVENT_PATH")
           fi
           atilan=0
+          hata=0
           for OLAY in ${OLAYLAR[@]+"${OLAYLAR[@]}"}; do
             if [ "$atilan" -ge "$TAVAN" ]; then
               echo "tavan doldu ($TAVAN); kalani sonraki kosuda"
               break
             fi
-            N="$(python3 -I scripts/karsilama.py --olay "$OLAY" --numara)"
-            if [ -z "$N" ]; then
-              echo "atlandi: bot, depo sahibi ya da opened disi olay"
-              continue
-            fi
-            YAZAR="$(python3 -I scripts/karsilama.py --olay "$OLAY" --yazar)"
-            gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$N/comments" --jq '.[] | select(.user.login == "github-actions[bot]") | .body' > "$RUNNER_TEMP/yorumlar.txt"
-            # profil konumu yalniz dil ipucu (cogu zaman bos; hata olursa EN+TR'ye duser); yoruma yazilmaz
-            KARSILAMA_KONUM="$(gh api "users/$YAZAR" --jq '.location // ""' 2>/dev/null || true)"
-            export KARSILAMA_KONUM
-            python3 -I scripts/karsilama.py --olay "$OLAY" --yorumlar "$RUNNER_TEMP/yorumlar.txt" > "$RUNNER_TEMP/govde.md"
-            if [ -s "$RUNNER_TEMP/govde.md" ]; then
-              gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$N/comments" -F "body=@$RUNNER_TEMP/govde.md" --silent
+            # Her konu kendi alt kabugunda: birinin hatasi digerlerini durdurmaz. Cikis: 0 atlandi, 20 atildi, 21 yazma hatasi.
+            # Alt kabuk `||` ya da `if` icine ALINMAZ: orada `set -e` calismaz ve yorum listesi okunamadan yorum atilabilir.
+            set +e
+            (
+              set -e
+              N="$(python3 -I scripts/karsilama.py --olay "$OLAY" --numara)"
+              if [ -z "$N" ]; then
+                echo "atlandi: bot, depo sahibi ya da opened disi olay"
+                exit 0
+              fi
+              YAZAR="$(python3 -I scripts/karsilama.py --olay "$OLAY" --yazar)"
+              gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$N/comments" --jq '.[] | select(.user.login == "github-actions[bot]") | .body' > "$RUNNER_TEMP/yorumlar.txt"
+              # profil konumu yalniz dil ipucu (cogu zaman bos; hata olursa EN+TR'ye duser); yoruma yazilmaz
+              KARSILAMA_KONUM="$(gh api "users/$YAZAR" --jq '.location // ""' 2>/dev/null || true)"
+              export KARSILAMA_KONUM
+              python3 -I scripts/karsilama.py --olay "$OLAY" --yorumlar "$RUNNER_TEMP/yorumlar.txt" > "$RUNNER_TEMP/govde.md"
+              if [ ! -s "$RUNNER_TEMP/govde.md" ]; then
+                echo "atlandi: bu konuda karsilama zaten var"
+                exit 0
+              fi
+              gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$N/comments" -F "body=@$RUNNER_TEMP/govde.md" --silent || exit 21
               echo "karsilama yorumu atildi: #$N"
-              atilan=$((atilan + 1))
-            else
-              echo "atlandi: bu konuda karsilama zaten var"
-            fi
+              exit 20
+            )
+            sonuc=$?
+            set -e
+            case "$sonuc" in
+              0) ;;
+              20) atilan=$((atilan + 1)) ;;
+              21) atilan=$((atilan + 1)); hata=$((hata + 1)); echo "::error::yorum yazilamadi: ${OLAY##*/}" ;;
+              *) hata=$((hata + 1)); echo "::error::karsilama hatasi (cikis $sonuc): ${OLAY##*/}" ;;
+            esac
           done
+          if [ "$hata" -gt 0 ]; then
+            echo "$hata konuda hata; otekiler islendi"
+            exit 1
+          fi
