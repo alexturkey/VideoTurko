@@ -1,7 +1,7 @@
-# VideoTurko denetim (KL-09). REPORT-ONLY: ilk iki hafta hicbir adim PR'i kirmaz; sonuc ozet sayfasina yazilir.
-# Report-only: for the first two weeks no step fails the PR; results go to the job summary. Remove the
-# `continue-on-error` lines marked REPORT-ONLY once the checks have run clean on real PRs (scripts/denetim.py header
-# explains each gate).
+# VideoTurko denetim (KL-09). Dort adim (denetim.py --hizli, tests/, tests/denetim/, dil esligi) ZORUNLU: hata kosuyu kirmizi yapar.
+# PR kapisi adimi REPORT-ONLY kalir (gercek PR'larda yanlis KIRMIZI goruldu); sonucu ozet sayfasina yazilir.
+# Four steps are enforced and fail the run; the PR gate step stays report-only (it has flagged legitimate real PRs) and its
+# result goes to the job summary. scripts/denetim.py header explains each gate.
 #
 # Guvenlik (neden / bedel / gevseme):
 #  - Tetik yalniz `pull_request` ve main'e push; ayricalikli tetikleyiciler (hedef ve calisma-sonrasi turleri) ile yorum/issue tetigi YOK:
@@ -60,26 +60,25 @@ jobs:
 
       - name: Hizli denetim (scripts/denetim.py --hizli)
         id: hizli
-        continue-on-error: true # REPORT-ONLY
         run: python -I scripts/denetim.py --hizli 2>&1 | tee "$RUNNER_TEMP/hizli.txt"; test "${PIPESTATUS[0]}" -eq 0
 
       - name: Testler (tests/)
         id: testler
-        continue-on-error: true # REPORT-ONLY
+        if: ${{ !cancelled() }}
         run: python -B -m unittest discover -s tests 2>&1 | tee "$RUNNER_TEMP/testler.txt"; test "${PIPESTATUS[0]}" -eq 0
 
       - name: Denetim testleri (tests/denetim/)
         id: dtestler
-        continue-on-error: true # REPORT-ONLY
+        if: ${{ !cancelled() }}
         run: python -B -m unittest discover -s tests/denetim 2>&1 | tee "$RUNNER_TEMP/dtestler.txt"; test "${PIPESTATUS[0]}" -eq 0
 
       - name: README dil esligi (--kati)
         id: dil
-        continue-on-error: true # REPORT-ONLY
+        if: ${{ !cancelled() }}
         run: python -I scripts/dil_eslik_denetimi.py --kati 2>&1 | tee "$RUNNER_TEMP/dil.txt"; test "${PIPESTATUS[0]}" -eq 0
 
       - name: PR metnini dosyaya yaz (olay JSON'undan, kabuga girmez)
-        if: github.event_name == 'pull_request'
+        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
         run: |
           python -I - <<'PY'
           import json, os
@@ -90,7 +89,7 @@ jobs:
 
       - name: PR kapisi (taban dalin pr_kapi.py'si, PR degisikligi uzerinde)
         id: pr
-        if: github.event_name == 'pull_request'
+        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
         continue-on-error: true # REPORT-ONLY
         env:
           BASE_REF: ${{ github.base_ref }}
@@ -115,7 +114,7 @@ jobs:
           S_PR: ${{ steps.pr.outcome }}
         run: |
           {
-            echo "### denetim (report-only, autocrlf=${{ matrix.crlf }})"
+            echo "### denetim (autocrlf=${{ matrix.crlf }})"
             echo
             echo "| adim | sonuc |"
             echo "|---|---|"
@@ -131,9 +130,9 @@ jobs:
               echo '```'
             fi
             echo
-            echo "Report-only: bu adimlar ilk iki hafta PR'i kirmaz. success = gecti, failure = bakilmali, skipped = kosmadi."
+            echo "PR kapisi report-only (kosuyu kirmaz); diger adimlar zorunlu. success = gecti, failure = bakilmali, skipped = kosmadi."
           } >> "$GITHUB_STEP_SUMMARY"
           for ad in HIZLI TESTLER DTESTLER DIL PR; do
             v="S_$ad"
-            if [ "${!v}" = "failure" ]; then echo "::warning title=denetim::$ad adimi basarisiz (report-only)"; fi
+            if [ "${!v}" = "failure" ]; then echo "::warning title=denetim::$ad adimi basarisiz"; fi
           done

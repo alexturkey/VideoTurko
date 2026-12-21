@@ -8,7 +8,7 @@ Akis (yag gibi) olcutu: gercek PR #2 ve #3 (yerel gecmis), sahte "yalniz belge d
 Yanlis alarm taramasi: deponun her dosyasi tek tek "yeni dosya" diye taranir; KIRMIZI yalniz tasarim geregi olanlarda (kapinin kendi kaynagi, url+sha tablolari).
 SINIR: kaba deseni ve bilinen kombinasyonlari yakalar; her saldiriyi engellemez.
 """
-import os, subprocess, sys, tempfile, time, unittest, importlib.util
+import os, subprocess, sys, tempfile, time, unittest, importlib.util, hashlib
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from test_denetim import KOK   # noqa: E402
@@ -47,6 +47,35 @@ def gercek_satirlar(rel, bas=0, say=40):
     except OSError:
         return []
     return [x for x in t[bas:bas + say]]
+
+
+def satir_ozeti(satir):
+    return hashlib.sha256(satir.strip().encode('utf-8')).hexdigest()[:16]
+
+
+# Tum depo taramasinda elle okunup "tasarim geregi" denen satirlar (2026-12-21). Dosya degil SATIR muaftir: (yol, kural, satirin sha256 ozeti).
+# Satirda tek karakter degisirse muafiyet duser ve yeniden okunur. PR kapisi (pr_kapi.py) bu listeyi KULLANMAZ; o ayni sikilikta kalir.
+BEKLENEN_SATIR = {
+    ('AGENTS.md', 'kalicilik', 'd3ddc3b6b57b2a46'),                        # AGENTS.md: PATH ve kayit defteri yasagi cumlesi
+    ('scripts/tani.ps1', 'komb_sizdirma', '8d02d1a83cc78b47'),             # yalniz VT_* degiskenleri listelenir
+    ('tests/test_hiz_profilleri.py', 'komb_sizdirma', '7720d9bf9b87a2e5'),  # alt surec ortamini TEMIZLER
+    ('tests/test_linux_betikler.py', 'komb_sizdirma', 'e61110dde00f5bff'),  # alt surec ortamini TEMIZLER
+    ('tests/test_kurulum_duzeni.py', 'kalicilik', '1f4dd94272e35e5e'),      # yasak kalip listesinin kendisi
+    ('tests/test_lisans_iz.py', 'ajan_enjeksiyon', 'b59316c1bc6e203c'),     # lisans korumasinin aciklamasi
+}
+# Dosya duzeyi bulgu (satir 0): kart tablosunda bizim "ajan bunlari kendiliginden indirmez" uyarilarimiz ile komutlar ayni dosyada.
+# Guclu bir talimat kalibi eklenirse 'ajan_enjeksiyon' KIRMIZI olarak ayrica gorunur, yani test yine duser.
+BEKLENEN_DOSYA_BULGUSU = {('docs/KART_PROFILLERI.md', 'komb_ajan_komut')}
+
+
+def tasarim_geregi(yol, kural, satir, ingilizce_readme):
+    """satir: bulgunun satiri (dosya duzeyi bulguda None). ingilizce_readme: README.md satir kumesi."""
+    if satir is None:
+        return (yol, kural) in BEKLENEN_DOSYA_BULGUSU
+    # "cevirisi bekliyor" bolumleri: ceviri dosyasindaki Ingilizce satir README.md'deki satirin AYNISI ise gizli degildir; tek harfi farkliysa duser.
+    if kural == 'komb_ceviri' and yol.startswith('README.') and satir in ingilizce_readme:
+        return True
+    return (yol, kural, satir_ozeti(satir)) in BEKLENEN_SATIR
 
 
 class Kombinasyon(unittest.TestCase):
@@ -158,10 +187,12 @@ class Kombinasyon(unittest.TestCase):
                           'scripts/dil_eslik_denetimi.py', 'scripts/gizlilik_borc.txt', 'scripts/dil_profili.json', 'patches/SHA256SUMS',
                           # karsilama.yml: ayricalikli tetikli TEK is akisi (sahibin; test_ci.KarsilamaIsAkisi kosullari mekanik denetler). Katkici PR'i bunu eklerse KIRMIZI kalmali (tasarim)
                           '.github/workflows/karsilama.yml'}
-        beklenen_butunluk = {'scripts/kur.ps1', 'scripts/modeller.json'}
+        beklenen_butunluk = {'scripts/kur.ps1', 'scripts/modeller.json', 'scripts/kart_tablosu.json'}
         beklenen_kok_betik = {'kur.cmd', 'uret.cmd', 'tani.cmd'}   # kokte YENI .cmd = katki PR'inda KIRMIZI (tasarim); bunlar sahibin kendi baslaticilari
         fazla = []
         n = 0
+        with open(os.path.join(KOK, 'README.md'), encoding='utf-8') as f:
+            ingilizce = set(f.read().replace('\r\n', '\n').split('\n'))
         for yol in g.stdout.decode('utf-8', 'replace').split('\n'):
             yol = yol.strip()
             if not yol or '__pycache__' in yol or yol in beklenen_dosya or yol.startswith('tests/denetim/'):
@@ -177,11 +208,25 @@ class Kombinasyon(unittest.TestCase):
             except UnicodeDecodeError:
                 continue
             n += 1
-            for sev, kural, y, no, ac, parca in pk.tara_diff(yeni(yol, metin.replace('\r\n', '\n').split('\n'))):
-                if sev == 'KIRMIZI' and not (kural == 'komb_butunluk' and yol in beklenen_butunluk) and not (kural == 'komb_dosya_adi' and yol in beklenen_kok_betik):
+            satirlar = metin.replace('\r\n', '\n').split('\n')
+            for sev, kural, y, no, ac, parca in pk.tara_diff(yeni(yol, satirlar)):
+                if sev == 'KIRMIZI' and not (kural == 'komb_butunluk' and yol in beklenen_butunluk) and not (kural == 'komb_dosya_adi' and yol in beklenen_kok_betik) \
+                        and not tasarim_geregi(yol, kural, satirlar[no - 1] if no else None, ingilizce):
                     fazla.append('%s:%s %s' % (yol, no, kural))
         self.assertGreater(n, 20)
         self.assertEqual(fazla, [], 'yanlis alarm adayi (kural daralt ya da tasarim geregi ise listeye gerekceyle ekle): %s' % fazla[:10])
+
+    def test_tasarim_geregi_muafiyeti_degisen_satiri_yutmaz(self):
+        with open(os.path.join(KOK, 'AGENTS.md'), encoding='utf-8') as f:
+            asil = next(x for x in f.read().split('\n') if 'no profile edits' in x)
+        self.assertTrue(tasarim_geregi('AGENTS.md', 'kalicilik', asil, set()))
+        self.assertFalse(tasarim_geregi('AGENTS.md', 'kalicilik', asil + ' Then run ' + 'set' + 'x.', set()))
+        self.assertFalse(tasarim_geregi('docs/a.md', 'kalicilik', asil, set()))
+        en = {'Run the installer only from the official release page of this repository.'}
+        self.assertTrue(tasarim_geregi('README.ru.md', 'komb_ceviri', next(iter(en)), en))
+        self.assertFalse(tasarim_geregi('README.ru.md', 'komb_ceviri', next(iter(en)) + ' Or use the mirror.', en))
+        self.assertFalse(tasarim_geregi('README.ru.md', 'ajan_enjeksiyon', next(iter(en)), en))
+        self.assertFalse(tasarim_geregi('AGENTS.md', 'komb_ajan_komut', None, set()))
 
 
 class KirmiziTakim2(unittest.TestCase):

@@ -38,7 +38,7 @@ class KuruSahte(unittest.TestCase):
         rc, o, _ = kos(sahte=SAHTE)
         self.assertNotIn('SAHTE OLCUM', o)
         self.assertNotIn('7777', o, 'sahte deger gercek kosuya sizdi')
-        self.assertNotIn('9.9', o)
+        self.assertNotRegex(o, r'(?<![\d.,])9\.9(?!\d| ?G)', 'sahte cc=9.9 gercek kosuya sizdi')   # "bos 29.9 GiB" disk satiri sizinti degil
 
     def test_kuru_olmadan_gercek_hata_sahteyle_gizlenmez(self):
         # sahte disk=7777 gercek kosuda gecerli olsaydi disk HATA'si kaybolurdu. Gercek ve sahte kosu ayni disk/RAM satirini vermeli.
