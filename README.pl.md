@@ -61,7 +61,7 @@ Linie błędów naszych skryptów niosą stały kod, na przykład `HATA: [VT-E-D
 | System zwalnia, trwa swapowanie (#18) | Silnik zajmuje około 10-11 GB RAM; zamknij przeglądarki i inne programy. |
 | Niezgodność sha256 / pobieranie nie powiodło się | Zwykle pobieranie zostało przerwane: uruchom to samo polecenie jeszcze raz, zweryfikowane pliki zostaną pominięte. |
 
-Uruchamiaj tylko polecenia zapisane w dokumentach tego repozytorium; jeśli nie masz pewności co do polecenia lub pliku z komentarza, najpierw zapytaj. Jedyny oficjalny adres tego projektu to <https://github.com/alexturkey/VideoTurko>
+Uruchamiaj wyłącznie to, co jest zapisane w dokumentach tego repozytorium; jeśli nie masz pewności co do komendy lub pliku z komentarza, najpierw zapytaj. Jedyny oficjalny adres tego projektu to <https://github.com/alexturkey/VideoTurko>
 
 **Utknąłeś albo jesteś ciekaw?** [`SUPPORT.md`](SUPPORT.md) (gdzie pytać; czasy odpowiedzi to cele, nie zobowiązania) · [`PRIVACY.md`](PRIVACY.md) (bez telemetrii; sieć służy tylko do pobrania silnika i modeli z wymienionych hostów) · [`SECURITY.md`](SECURITY.md) (prywatne zgłoszenie) · [`CONTRIBUTING.md`](CONTRIBUTING.md) (pierwszy pull request w 5 krokach; do dokumentów i skryptów nie potrzeba GPU).
 
