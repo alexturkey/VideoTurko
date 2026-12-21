@@ -61,6 +61,8 @@ Baris ralat skrip kami membawa kod tetap, contohnya `HATA: [VT-E-DLL] ...` atau 
 | Sistem menjadi perlahan, swapping (#18) | Enjin menggunakan kira-kira 10-11 GB RAM; tutup pelayar dan program lain. |
 | sha256 tidak sepadan / muat turun gagal | Biasanya muat turun terganggu: jalankan arahan yang sama sekali lagi, fail yang telah disahkan dilangkau. |
 
+Jalankan hanya arahan yang ditulis dalam dokumen repositori ini; jika anda tidak pasti tentang arahan atau fail daripada komen, tanya dahulu. Satu-satunya alamat rasmi projek ini ialah <https://github.com/alexturkey/VideoTurko>
+
 **Tersekat atau ingin tahu?** [`SUPPORT.md`](SUPPORT.md) (tempat bertanya; masa balasan ialah sasaran, bukan komitmen) · [`PRIVACY.md`](PRIVACY.md) (tiada telemetri; rangkaian hanya digunakan untuk memuat turun enjin dan model, daripada hos yang disenaraikan) · [`SECURITY.md`](SECURITY.md) (laporan peribadi) · [`CONTRIBUTING.md`](CONTRIBUTING.md) (pull request pertama dalam 5 langkah; GPU tidak diperlukan untuk dokumen dan skrip).
 
 ### Baharu dalam v0.1.1: lebih banyak pilihan (butiran: `AGENTS.md`, `docs/SIK_HATALAR.md` 19-23)
@@ -211,7 +213,7 @@ Lesen MIT repositori ini tidak meliputi pemberat model; lihat [`NOTICE`](NOTICE)
 - **III.1:** Berikan setiap penerima satu salinan lesen. **III.2:** Tandakan fail yang diubah suai dengan notis yang jelas.
 - **III.3:** Digalakkan (tidak wajib): notis "Powered by MiniMax H3", pengecam penjanaan AI pada fail yang dihasilkan, penulisan awam.
 - **III.4:** Pengedaran MESTI disertakan dengan fail NOTICE yang mengandungi: "MiniMax H3 is licensed under the MiniMax H3 Community License Agreement, Copyright © 2026 MiniMax. All Rights Reserved."
-- **Exhibit A-12:** menerbitkan kandungan ke mana-mana persekitaran awam tanpa mendedahkan dengan jelas bahawa ia dijana mesin adalah dilarang: labelkan video yang dijana AI apabila anda menerbitkannya (senarai penuh: `docs/LISANS_UYARISI.md`).
+- **Exhibit A-12:** menerbitkan kandungan ke mana-mana persekitaran awam tanpa mendedahkan dengan jelas bahawa ia dijana mesin adalah dilarang: labelkan video yang dijana AI apabila anda menerbitkannya (senarai penuh: `docs/LISANS_UYARISI.md`). Fail `.avi` yang terhasil tidak membawa label "dijana oleh AI"; dalam fail yang kami periksa, medan komennya mengandungi prompt, seed dan nama fail model, jadi semuanya turut dibawa apabila fail dikongsi ([ETHICS.md](ETHICS.md)).
 - **III (perenggan terakhir):** Anda boleh menambah hak cipta anda sendiri pada pengubahsuaian anda tetapi tidak boleh mengenakan terma tambahan atau berbeza ke atas penggunaan/pengedaran; peraturan wilayah tetap terpakai.
 
 **Terma komersial (IV)**
@@ -268,4 +270,4 @@ Nama larian yang digunakan dalam kurungan (nama larian dalaman kami, bukan fail 
 - **Ujian clean-root belum dibuat:** skrip pemasangan dan larian belum disahkan daripada folder kosong hanya dengan arahan ini; bahagian ini akan dikemas kini apabila ujian itu (termasuk perbandingan bait 56 bingkai dengan rujukan) direkodkan.
 - Tiada video yang dijana disertakan di sini.
 
-<!-- i18n-source: README.md sha256:cdeddf10eb78 -->
+<!-- i18n-source: README.md sha256:74a8baf10d97 -->

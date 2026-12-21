@@ -61,6 +61,8 @@ Fehlerzeilen unserer Skripte tragen einen stabilen Code, zum Beispiel `HATA: [VT
 | System wird langsam, Auslagerung (#18) | Die Engine belegt etwa 10-11 GB RAM; schließen Sie Browser und andere Programme. |
 | sha256 stimmt nicht überein / Download fehlgeschlagen | Meist ein unterbrochener Download: führen Sie denselben Befehl erneut aus, verifizierte Dateien werden übersprungen. |
 
+Führen Sie nur die Befehle aus, die in den Dokumenten dieses Repositorys stehen; wenn Sie bei einem Befehl oder einer Datei aus einem Kommentar unsicher sind, fragen Sie zuerst. Die einzige offizielle Adresse dieses Projekts ist <https://github.com/alexturkey/VideoTurko>
+
 **Hängen Sie fest oder sind neugierig?** [`SUPPORT.md`](SUPPORT.md) (wo man fragt; Antwortzeiten sind Ziele, keine Zusagen) · [`PRIVACY.md`](PRIVACY.md) (keine Telemetrie; das Netz dient nur zum Herunterladen von Engine und Modellen von den aufgelisteten Hosts) · [`SECURITY.md`](SECURITY.md) (vertrauliche Meldung) · [`CONTRIBUTING.md`](CONTRIBUTING.md) (erster Pull Request in 5 Schritten; für Dokumente und Skripte ist keine GPU nötig).
 
 ### Neu in v0.1.1: weitere Optionen (Details: `AGENTS.md`, `docs/SIK_HATALAR.md` 19-23)
@@ -211,7 +213,7 @@ Die MIT-Lizenz dieses Repositorys deckt die Modellgewichte nicht ab; siehe [`NOT
 - **III.1:** Geben Sie jedem Empfänger eine Kopie der Lizenz. **III.2:** Kennzeichnen Sie geänderte Dateien mit deutlichen Hinweisen.
 - **III.3:** Empfohlen (nicht verpflichtend): ein Hinweis "Powered by MiniMax H3", eine KI-Kennzeichnung auf erzeugten Dateien, ein öffentlicher Bericht.
 - **III.4:** Der Verbreitung MUSS eine NOTICE-Datei beiliegen mit: "MiniMax H3 is licensed under the MiniMax H3 Community License Agreement, Copyright © 2026 MiniMax. All Rights Reserved."
-- **Exhibit A-12:** Inhalte in einer öffentlichen Umgebung zu veröffentlichen, ohne klar offenzulegen, dass sie maschinell erzeugt sind, ist verboten: kennzeichnen Sie KI-erzeugte Videos, wenn Sie sie veröffentlichen (vollständige Liste: `docs/LISANS_UYARISI.md`).
+- **Exhibit A-12:** Inhalte in einer öffentlichen Umgebung zu veröffentlichen, ohne klar offenzulegen, dass sie maschinell erzeugt sind, ist verboten: kennzeichnen Sie KI-erzeugte Videos, wenn Sie sie veröffentlichen (vollständige Liste: `docs/LISANS_UYARISI.md`). Die erzeugte `.avi`-Datei trägt keine Kennzeichnung „KI-generiert“; in den von uns geprüften Dateien stehen im Kommentarfeld der Prompt, der Seed und die Namen der Modelldateien, sie werden also beim Teilen mitgegeben ([ETHICS.md](ETHICS.md)).
 - **III (letzter Absatz):** Sie dürfen Ihr eigenes Urheberrecht an Ihren Änderungen hinzufügen, aber keine zusätzlichen oder abweichenden Bedingungen für Nutzung/Verbreitung auferlegen; die Gebietsregeln gelten weiterhin.
 
 **Kommerzielle Bedingungen (IV)**
@@ -268,4 +270,4 @@ In eckigen Klammern verwendete Lauf-Namen (unsere eigenen Lauf-Namen, keine Date
 - **Clean-Root-Test steht aus:** Die Installations- und Ausführungsskripte wurden noch nicht allein mit diesen Anleitungen aus einem leeren Ordner verifiziert; dieser Abschnitt wird aktualisiert, sobald dieser Test (einschließlich eines 56-Frame-Byte-Vergleichs mit der Referenz) dokumentiert ist.
 - Es werden hier keine erzeugten Videos mitgeliefert.
 
-<!-- i18n-source: README.md sha256:cdeddf10eb78 -->
+<!-- i18n-source: README.md sha256:74a8baf10d97 -->

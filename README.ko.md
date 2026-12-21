@@ -61,6 +61,8 @@ VideoTurko: 4 GB GTX 1050 Ti에서 MiniMax H3 text-to-video를 돌리기 위한 
 | 시스템이 느려지고 스왑 발생 (#18) | 엔진은 RAM을 약 10-11 GB 사용합니다. 브라우저와 다른 프로그램을 종료하세요. |
 | sha256 불일치 / 다운로드 실패 | 대개 다운로드가 중단된 경우입니다. 같은 명령을 다시 실행하세요. 검증이 끝난 파일은 건너뜁니다. |
 
+이 저장소의 문서에 적힌 명령만 실행하세요. 댓글에 올라온 명령이나 파일이 확실하지 않으면 먼저 물어보세요. 이 프로젝트의 유일한 공식 주소: <https://github.com/alexturkey/VideoTurko>
+
 **막히셨나요, 궁금하신가요?** [`SUPPORT.md`](SUPPORT.md)(질문할 곳. 답변 시간은 목표이며 약속이 아닙니다) · [`PRIVACY.md`](PRIVACY.md)(텔레메트리 없음. 네트워크는 엔진과 모델을 내려받을 때만, 나열된 호스트에서 사용) · [`SECURITY.md`](SECURITY.md)(비공개 제보) · [`CONTRIBUTING.md`](CONTRIBUTING.md)(5단계로 첫 pull request. 문서와 스크립트에는 GPU가 필요 없음).
 
 ### v0.1.1 새 기능: 옵션 추가 (자세한 내용: `AGENTS.md`, `docs/SIK_HATALAR.md` 19-23)
@@ -211,7 +213,7 @@ stable-diffusion.cpp용 작은 메모리·스케줄링 패치와, 실행 레시�
 - **III.1:** 모든 수령자에게 라이선스 사본을 제공할 것. **III.2:** 수정한 파일에 눈에 띄는 고지를 표시할 것.
 - **III.3:** 권장(필수 아님): "Powered by MiniMax H3" 표시, 만든 파일에 AI 생성 식별자 붙이기, 공개 설명 글.
 - **III.4:** 배포물에는 반드시 NOTICE 파일을 함께 제공하고 다음 문구를 넣을 것: "MiniMax H3 is licensed under the MiniMax H3 Community License Agreement, Copyright © 2026 MiniMax. All Rights Reserved."
-- **Exhibit A-12:** 기계가 생성했다는 사실을 명확히 밝히지 않고 콘텐츠를 공개 환경에 게시하는 것은 금지됩니다. AI로 생성한 영상은 게시할 때 그 사실을 표시하세요(전체 목록: `docs/LISANS_UYARISI.md`).
+- **Exhibit A-12:** 기계가 생성했다는 사실을 명확히 밝히지 않고 콘텐츠를 공개 환경에 게시하는 것은 금지됩니다. AI로 생성한 영상은 게시할 때 그 사실을 표시하세요(전체 목록: `docs/LISANS_UYARISI.md`). 생성되는 `.avi`에는 "AI 생성" 표시가 없습니다. 우리가 확인한 파일의 주석 필드에는 프롬프트, 시드, 모델 파일 이름이 들어 있어, 파일을 공유하면 함께 전달됩니다([ETHICS.md](ETHICS.md)).
 - **III (마지막 단락):** 자신이 수정한 부분에 자신의 저작권을 표시할 수 있으나, 사용/배포에 추가적이거나 다른 조건을 부과할 수 없습니다. 지역 규칙은 계속 적용됩니다.
 
 **상업적 조건 (IV)**
@@ -268,4 +270,4 @@ stable-diffusion.cpp용 작은 메모리·스케줄링 패치와, 실행 레시�
 - **clean-root 테스트 대기 중:** 설치와 실행 스크립트는 이 안내만으로 빈 폴더에서 검증한 적이 아직 없습니다. 그 테스트(기준에 대한 56 프레임 바이트 비교 포함)를 기록하면 이 섹션을 갱신하겠습니다.
 - 생성된 영상은 여기에 포함되어 있지 않습니다.
 
-<!-- i18n-source: README.md sha256:cdeddf10eb78 -->
+<!-- i18n-source: README.md sha256:74a8baf10d97 -->

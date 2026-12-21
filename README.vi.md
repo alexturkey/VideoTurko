@@ -61,6 +61,8 @@ Các dòng lỗi từ script của chúng tôi mang một mã cố định, ví 
 | Hệ thống chậm đi, bị swap (#18) | Engine dùng khoảng 10-11 GB RAM; hãy đóng trình duyệt và các chương trình khác. |
 | sha256 không khớp / tải thất bại | Thường là do tải bị ngắt giữa chừng: chạy lại đúng lệnh đó, các tệp đã được xác minh sẽ được bỏ qua. |
 
+Chỉ chạy các lệnh được viết trong tài liệu của kho mã này; nếu chưa chắc về một lệnh hay tệp đăng trong bình luận, hãy hỏi trước. Địa chỉ chính thức duy nhất của dự án này là <https://github.com/alexturkey/VideoTurko>
+
 **Bị kẹt hay tò mò?** [`SUPPORT.md`](SUPPORT.md) (hỏi ở đâu; thời gian phản hồi là mục tiêu, không phải cam kết) · [`PRIVACY.md`](PRIVACY.md) (không có telemetry; mạng chỉ dùng để tải engine và mô hình từ các máy chủ được liệt kê) · [`SECURITY.md`](SECURITY.md) (báo cáo riêng tư) · [`CONTRIBUTING.md`](CONTRIBUTING.md) (pull request đầu tiên trong 5 bước; không cần GPU cho tài liệu và script).
 
 ### Mới trong v0.1.1: thêm tùy chọn (chi tiết: `AGENTS.md`, `docs/SIK_HATALAR.md` 19-23)
@@ -211,7 +213,7 @@ Giấy phép MIT của kho này không bao gồm trọng số mô hình; xem [`N
 - **III.1:** Cung cấp cho mọi người nhận một bản sao giấy phép. **III.2:** Đánh dấu các tệp đã sửa đổi bằng thông báo nổi bật.
 - **III.3:** Được khuyến khích (không bắt buộc): thông báo "Powered by MiniMax H3", dấu hiệu nhận biết nội dung do AI tạo ra trên các tệp đã tạo, một bài viết công khai.
 - **III.4:** Các bản phân phối PHẢI kèm theo một tệp NOTICE với nội dung: "MiniMax H3 is licensed under the MiniMax H3 Community License Agreement, Copyright © 2026 MiniMax. All Rights Reserved."
-- **Exhibit A-12:** cấm đăng nội dung lên bất kỳ môi trường công khai nào mà không công bố rõ ràng rằng nội dung do máy tạo ra: hãy gắn nhãn các video do AI tạo ra khi đăng (danh sách đầy đủ: `docs/LISANS_UYARISI.md`).
+- **Exhibit A-12:** cấm đăng nội dung lên bất kỳ môi trường công khai nào mà không công bố rõ ràng rằng nội dung do máy tạo ra: hãy gắn nhãn các video do AI tạo ra khi đăng (danh sách đầy đủ: `docs/LISANS_UYARISI.md`). Tệp `.avi` tạo ra không mang nhãn "do AI tạo"; trong các tệp chúng tôi đã kiểm tra, trường chú thích chứa prompt, seed và tên các tệp mô hình, nên chúng đi theo tệp khi bạn chia sẻ ([ETHICS.md](ETHICS.md)).
 - **III (đoạn cuối):** Bạn có thể thêm bản quyền của riêng mình cho các phần sửa đổi của bạn nhưng không được áp đặt các điều khoản bổ sung hoặc khác về sử dụng/phân phối; các quy tắc về lãnh thổ vẫn áp dụng.
 
 **Điều khoản thương mại (IV)**
@@ -268,4 +270,4 @@ Tên các lần chạy được dùng trong ngoặc vuông (là tên lần chạ
 - **Bài kiểm tra clean-root chưa thực hiện:** các script cài đặt và chạy chưa được xác minh từ một thư mục trống chỉ bằng các hướng dẫn này; mục này sẽ được cập nhật khi bài kiểm tra đó (gồm cả phép so sánh byte 56 khung hình với bản tham chiếu) được ghi nhận.
 - Không có video được tạo ra nào đi kèm ở đây.
 
-<!-- i18n-source: README.md sha256:cdeddf10eb78 -->
+<!-- i18n-source: README.md sha256:74a8baf10d97 -->

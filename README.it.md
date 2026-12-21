@@ -61,6 +61,8 @@ Le righe di errore dei nostri script portano un codice stabile, per esempio `HAT
 | Il sistema rallenta, usa lo swap (#18) | Il motore usa circa 10-11 GB di RAM; chiudi browser e altri programmi. |
 | sha256 diverso / download non riuscito | Di solito un download interrotto: esegui di nuovo lo stesso comando, i file già verificati vengono saltati. |
 
+Eseguite solo i comandi scritti nei documenti di questo repository; se avete dubbi su un comando o un file pubblicato in un commento, chiedete prima. L'unico indirizzo ufficiale di questo progetto è <https://github.com/alexturkey/VideoTurko>
+
 **Bloccato o curioso?** [`SUPPORT.md`](SUPPORT.md) (dove chiedere; i tempi di risposta sono obiettivi, non impegni) · [`PRIVACY.md`](PRIVACY.md) (nessuna telemetria; la rete serve solo a scaricare il motore e i modelli dagli host elencati) · [`SECURITY.md`](SECURITY.md) (segnalazione privata) · [`CONTRIBUTING.md`](CONTRIBUTING.md) (primo pull request in 5 passi; per documenti e script non serve la GPU).
 
 ### Novità della v0.1.1: più opzioni (dettagli: `AGENTS.md`, `docs/SIK_HATALAR.md` 19-23)
@@ -211,7 +213,7 @@ La licenza MIT di questo repository non copre i pesi del modello; vedi [`NOTICE`
 - **III.1:** Dai a ogni destinatario una copia della licenza. **III.2:** Contrassegna i file modificati con avvisi ben visibili.
 - **III.3:** Incoraggiato (non obbligatorio): un avviso "Powered by MiniMax H3", un identificatore di generazione IA sui file prodotti, un articolo pubblico.
 - **III.4:** Le distribuzioni DEVONO essere accompagnate da un file NOTICE con: "MiniMax H3 is licensed under the MiniMax H3 Community License Agreement, Copyright © 2026 MiniMax. All Rights Reserved."
-- **Exhibit A-12:** è vietato pubblicare contenuti in qualsiasi ambiente pubblico senza dichiarare chiaramente che sono generati da una macchina: etichetta come generati da IA i video che pubblichi (elenco completo: `docs/LISANS_UYARISI.md`).
+- **Exhibit A-12:** è vietato pubblicare contenuti in qualsiasi ambiente pubblico senza dichiarare chiaramente che sono generati da una macchina: etichetta come generati da IA i video che pubblichi (elenco completo: `docs/LISANS_UYARISI.md`). Il file `.avi` ottenuto non porta alcuna etichetta «generato dall'IA»; nei file che abbiamo controllato, il campo commento contiene il prompt, il seed e i nomi dei file del modello, che quindi viaggiano con il file quando lo condividete ([ETHICS.md](ETHICS.md)).
 - **III (ultimo paragrafo):** Puoi aggiungere il tuo copyright alle tue modifiche ma non puoi imporre condizioni aggiuntive o diverse sull'uso/sulla distribuzione; le regole territoriali restano valide.
 
 **Condizioni commerciali (IV)**
@@ -268,4 +270,4 @@ Nomi delle esecuzioni usati tra parentesi quadre (nomi nostri, non file di quest
 - **Test in radice pulita in sospeso:** gli script di installazione ed esecuzione non sono ancora stati verificati da una cartella vuota usando solo queste istruzioni; questa sezione sarà aggiornata quando quel test (compreso un confronto byte per byte a 56 fotogrammi con il riferimento) sarà registrato.
 - Qui non viene distribuito alcun video generato.
 
-<!-- i18n-source: README.md sha256:cdeddf10eb78 -->
+<!-- i18n-source: README.md sha256:74a8baf10d97 -->

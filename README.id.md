@@ -61,6 +61,8 @@ Baris galat dari skrip kami membawa kode tetap, misalnya `HATA: [VT-E-DLL] ...` 
 | Sistem melambat, swapping (#18) | Engine memakai sekitar 10-11 GB RAM; tutup browser dan program lain. |
 | sha256 tidak cocok / unduhan gagal | Biasanya unduhan terputus: jalankan perintah yang sama lagi, file yang sudah terverifikasi dilewati. |
 
+Jalankan hanya perintah yang tertulis di dokumen repositori ini; jika ragu soal perintah atau berkas dari sebuah komentar, tanyakan dulu. Satu-satunya alamat resmi proyek ini adalah <https://github.com/alexturkey/VideoTurko>
+
 **Terkendala atau penasaran?** [`SUPPORT.md`](SUPPORT.md) (tempat bertanya; waktu balasan adalah target, bukan komitmen) · [`PRIVACY.md`](PRIVACY.md) (tanpa telemetri; jaringan hanya dipakai untuk mengunduh mesin dan model dari host yang terdaftar) · [`SECURITY.md`](SECURITY.md) (laporan privat) · [`CONTRIBUTING.md`](CONTRIBUTING.md) (pull request pertama dalam 5 langkah; tidak perlu GPU untuk dokumen dan skrip).
 
 ### Baru di v0.1.1: lebih banyak opsi (rincian: `AGENTS.md`, `docs/SIK_HATALAR.md` 19-23)
@@ -211,7 +213,7 @@ Lisensi MIT repositori ini tidak mencakup bobot model; lihat [`NOTICE`](NOTICE).
 - **III.1:** Berikan salinan lisensi kepada setiap penerima. **III.2:** Tandai file yang dimodifikasi dengan pemberitahuan yang mencolok.
 - **III.3:** Dianjurkan (tidak wajib): pemberitahuan "Powered by MiniMax H3", penanda hasil generasi AI pada file yang dihasilkan, artikel publik.
 - **III.4:** Distribusi HARUS disertai file NOTICE berisi: "MiniMax H3 is licensed under the MiniMax H3 Community License Agreement, Copyright © 2026 MiniMax. All Rights Reserved."
-- **Exhibit A-12:** mempublikasikan konten ke lingkungan publik mana pun tanpa mengungkapkan dengan jelas bahwa konten itu dibuat mesin dilarang: beri label pada video hasil generasi AI saat Anda mempublikasikannya (daftar lengkap: `docs/LISANS_UYARISI.md`).
+- **Exhibit A-12:** mempublikasikan konten ke lingkungan publik mana pun tanpa mengungkapkan dengan jelas bahwa konten itu dibuat mesin dilarang: beri label pada video hasil generasi AI saat Anda mempublikasikannya (daftar lengkap: `docs/LISANS_UYARISI.md`). Berkas `.avi` yang dihasilkan tidak membawa label "dibuat oleh AI"; pada berkas yang kami periksa, kolom komentarnya berisi prompt, seed, dan nama berkas model, jadi semuanya ikut terbawa saat berkas dibagikan ([ETHICS.md](ETHICS.md)).
 - **III (paragraf terakhir):** Anda boleh menambahkan hak cipta Anda sendiri pada modifikasi Anda, tetapi tidak boleh memberlakukan syarat tambahan atau berbeda atas penggunaan/distribusi; aturan wilayah tetap berlaku.
 
 **Ketentuan komersial (IV)**
@@ -268,4 +270,4 @@ Nama run yang dipakai dalam tanda kurung (nama run internal kami, bukan file di 
 - **Uji clean-root tertunda:** skrip instalasi dan penggunaan belum diverifikasi dari folder kosong hanya dengan petunjuk ini; bagian ini akan diperbarui saat uji itu (termasuk perbandingan byte 56 frame dengan referensi) dicatat.
 - Tidak ada video hasil generasi yang disertakan di sini.
 
-<!-- i18n-source: README.md sha256:cdeddf10eb78 -->
+<!-- i18n-source: README.md sha256:74a8baf10d97 -->

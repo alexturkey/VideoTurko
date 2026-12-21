@@ -61,6 +61,8 @@ Chybové řádky našich skriptů nesou stálý kód, například `HATA: [VT-E-D
 | Systém zpomaluje, probíhá odkládání do swapu (#18) | Engine používá asi 10-11 GB RAM; zavřete prohlížeče a ostatní programy. |
 | Neshoda sha256 / stahování selhalo | Obvykle bylo stahování přerušeno: spusťte stejný příkaz znovu, ověřené soubory se přeskočí. |
 
+Spouštějte jen příkazy uvedené v dokumentech tohoto repozitáře; pokud si nejste jisti příkazem nebo souborem z komentáře, nejdřív se zeptejte. Jediná oficiální adresa tohoto projektu je <https://github.com/alexturkey/VideoTurko>
+
 **Uvízli jste, nebo vás to zajímá?** [`SUPPORT.md`](SUPPORT.md) (kde se ptát; doby odpovědi jsou cíle, ne závazky) · [`PRIVACY.md`](PRIVACY.md) (žádná telemetrie; síť se používá jen ke stažení enginu a modelů z uvedených hostů) · [`SECURITY.md`](SECURITY.md) (soukromé hlášení) · [`CONTRIBUTING.md`](CONTRIBUTING.md) (první pull request v 5 krocích; pro dokumenty a skripty není potřeba GPU).
 
 ### Novinky ve v0.1.1: další přepínače (podrobnosti: `AGENTS.md`, `docs/SIK_HATALAR.md` 19-23)
@@ -211,7 +213,7 @@ Licence MIT tohoto repozitáře se nevztahuje na váhy modelu; viz [`NOTICE`](NO
 - **III.1:** každému příjemci předejte kopii licence. **III.2:** upravené soubory označte nápadným upozorněním.
 - **III.3:** Doporučeno (není povinné): upozornění "Powered by MiniMax H3", identifikátor AI generování na vytvořených souborech, veřejný popis práce.
 - **III.4:** k šířené kopii MUSÍ být přiložen soubor NOTICE s textem: "MiniMax H3 is licensed under the MiniMax H3 Community License Agreement, Copyright © 2026 MiniMax. All Rights Reserved."
-- **Exhibit A-12:** zveřejňování obsahu v jakémkoli veřejném prostředí bez jasného uvedení, že je generován strojově, je zakázáno: videa vygenerovaná AI při zveřejnění označte (úplný seznam: `docs/LISANS_UYARISI.md`).
+- **Exhibit A-12:** zveřejňování obsahu v jakémkoli veřejném prostředí bez jasného uvedení, že je generován strojově, je zakázáno: videa vygenerovaná AI při zveřejnění označte (úplný seznam: `docs/LISANS_UYARISI.md`). Výsledný soubor `.avi` nenese žádné označení „vytvořeno AI“; v souborech, které jsme zkontrolovali, jsou v poli komentáře prompt, seed a názvy souborů modelu, takže při sdílení putují se souborem ([ETHICS.md](ETHICS.md)).
 - **III (poslední odstavec):** ke svým úpravám můžete přidat vlastní autorská práva, ale nesmíte stanovit dodatečné ani odlišné podmínky používání a šíření; územní pravidla platí dál.
 
 **Komerční podmínky (IV)**
@@ -268,4 +270,4 @@ Názvy běhů použité v hranatých závorkách (naše vlastní názvy, nejsou 
 - **Test v čisté složce teprve čeká:** instalační a spouštěcí skripty zatím nebyly ověřeny z prázdné složky jen podle těchto pokynů; oddíl bude aktualizován, až bude tento test (včetně bajtového porovnání 56 snímků s referencí) zaznamenán.
 - Vygenerovaná videa zde nejsou dodávána.
 
-<!-- i18n-source: README.md sha256:cdeddf10eb78 -->
+<!-- i18n-source: README.md sha256:74a8baf10d97 -->

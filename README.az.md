@@ -61,6 +61,8 @@ Skriptlərimizin xəta sətirləri sabit kod daşıyır, məsələn `HATA: [VT-E
 | Sistem yavaşlayır, swap işləyir (#18) | Mühərrik təxminən 10-11 GB RAM istifadə edir; brauzerləri və digər proqramları bağlayın. |
 | sha256 uyğunsuzluğu / yükləmə uğursuz oldu | Adətən yükləmə yarımçıq qalıb: eyni əmri yenidən işə salın, yoxlanılmış fayllar keçilir. |
 
+Yalnız bu repozitoriyanın sənədlərində yazılmış əmrləri işə salın; şərhdəki əmr və ya fayla əmin deyilsinizsə, əvvəlcə soruşun. Bu layihənin yeganə rəsmi ünvanı: <https://github.com/alexturkey/VideoTurko>
+
 **İlişib qaldınız, yoxsa maraqlanırsınız?** [`SUPPORT.md`](SUPPORT.md) (hara sual vermək; cavab müddətləri hədəfdir, öhdəlik deyil) · [`PRIVACY.md`](PRIVACY.md) (telemetriya yoxdur; şəbəkə yalnız mühərriki və modelləri göstərilən hostlardan yükləmək üçün istifadə olunur) · [`SECURITY.md`](SECURITY.md) (məxfi bildiriş) · [`CONTRIBUTING.md`](CONTRIBUTING.md) (5 addımda ilk pull request; sənədlər və skriptlər üçün GPU lazım deyil).
 
 ### v0.1.1-də yeni: əlavə seçimlər (təfərrüatlar: `AGENTS.md`, `docs/SIK_HATALAR.md` 19-23)
@@ -211,7 +213,7 @@ Bu repozitoriyanın MIT lisenziyası model çəkilərini əhatə etmir; bax: [`N
 - **III.1:** Hər alıcıya lisenziyanın bir nüsxəsini verin. **III.2:** Dəyişdirilmiş faylları nəzərə çarpan bildirişlərlə işarələyin.
 - **III.3:** Tövsiyə olunur (məcburi deyil): "Powered by MiniMax H3" bildirişi, hazırlanan fayllarda AI-yaradılma identifikatoru, açıq yazı.
 - **III.4:** Yayımlar mütləq bu mətnli NOTICE faylı ilə müşayiət OLUNMALIDIR: "MiniMax H3 is licensed under the MiniMax H3 Community License Agreement, Copyright © 2026 MiniMax. All Rights Reserved."
-- **Exhibit A-12:** məzmunun maşın tərəfindən yaradıldığını aydın şəkildə bildirmədən hər hansı ictimai mühitdə dərc edilməsi qadağandır: AI ilə yaradılmış videoları dərc edərkən onları etiketləyin (tam siyahı: `docs/LISANS_UYARISI.md`).
+- **Exhibit A-12:** məzmunun maşın tərəfindən yaradıldığını aydın şəkildə bildirmədən hər hansı ictimai mühitdə dərc edilməsi qadağandır: AI ilə yaradılmış videoları dərc edərkən onları etiketləyin (tam siyahı: `docs/LISANS_UYARISI.md`). Alınan `.avi` faylında "süni intellekt tərəfindən yaradılıb" nişanı yoxdur; yoxladığımız fayllarda şərh sahəsində prompt, seed və model fayllarının adları var, yəni faylı paylaşanda onlar da gedir ([ETHICS.md](ETHICS.md)).
 - **III (son abzas):** Dəyişikliklərinizə öz müəllif hüququnuzu əlavə edə bilərsiniz, lakin istifadəyə/yayıma əlavə və ya fərqli şərtlər qoya bilməzsiniz; ərazi qaydaları yenə də tətbiq olunur.
 
 **Kommersiya şərtləri (IV)**
@@ -268,4 +270,4 @@ Mötərizələrdə istifadə olunan işə salınma adları (öz adlarımızdır,
 - **Təmiz-kök testi gözlənilir:** quraşdırma və işə salma skriptləri yalnız bu təlimatlarla boş qovluqdan hələ yoxlanılmayıb; bu test (istinada qarşı 56 kadrlıq bayt müqayisəsi daxil) qeyd olunduqda bu bölmə yenilənəcək.
 - Burada heç bir yaradılmış video verilmir.
 
-<!-- i18n-source: README.md sha256:cdeddf10eb78 -->
+<!-- i18n-source: README.md sha256:74a8baf10d97 -->

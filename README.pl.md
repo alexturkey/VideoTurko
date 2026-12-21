@@ -61,6 +61,8 @@ Linie błędów naszych skryptów niosą stały kod, na przykład `HATA: [VT-E-D
 | System zwalnia, trwa swapowanie (#18) | Silnik zajmuje około 10-11 GB RAM; zamknij przeglądarki i inne programy. |
 | Niezgodność sha256 / pobieranie nie powiodło się | Zwykle pobieranie zostało przerwane: uruchom to samo polecenie jeszcze raz, zweryfikowane pliki zostaną pominięte. |
 
+Uruchamiaj tylko polecenia zapisane w dokumentach tego repozytorium; jeśli nie masz pewności co do polecenia lub pliku z komentarza, najpierw zapytaj. Jedyny oficjalny adres tego projektu to <https://github.com/alexturkey/VideoTurko>
+
 **Utknąłeś albo jesteś ciekaw?** [`SUPPORT.md`](SUPPORT.md) (gdzie pytać; czasy odpowiedzi to cele, nie zobowiązania) · [`PRIVACY.md`](PRIVACY.md) (bez telemetrii; sieć służy tylko do pobrania silnika i modeli z wymienionych hostów) · [`SECURITY.md`](SECURITY.md) (prywatne zgłoszenie) · [`CONTRIBUTING.md`](CONTRIBUTING.md) (pierwszy pull request w 5 krokach; do dokumentów i skryptów nie potrzeba GPU).
 
 ### Nowości w v0.1.1: dodatkowe opcje (szczegóły: `AGENTS.md`, `docs/SIK_HATALAR.md` 19-23)
@@ -211,7 +213,7 @@ Licencja MIT tego repozytorium nie obejmuje wag modelu; zobacz [`NOTICE`](NOTICE
 - **III.1:** przekaż każdemu odbiorcy kopię licencji. **III.2:** oznacz zmodyfikowane pliki widocznymi informacjami.
 - **III.3:** Zalecane (nieobowiązkowe): informacja "Powered by MiniMax H3", identyfikator wygenerowania przez AI w wytworzonych plikach, publiczny opis pracy.
 - **III.4:** do dystrybucji MUSI być dołączony plik NOTICE z tekstem: "MiniMax H3 is licensed under the MiniMax H3 Community License Agreement, Copyright © 2026 MiniMax. All Rights Reserved."
-- **Exhibit A-12:** publikowanie treści w jakimkolwiek środowisku publicznym bez wyraźnego ujawnienia, że została wygenerowana maszynowo, jest zabronione: oznaczaj wideo wygenerowane przez AI przy publikacji (pełna lista: `docs/LISANS_UYARISI.md`).
+- **Exhibit A-12:** publikowanie treści w jakimkolwiek środowisku publicznym bez wyraźnego ujawnienia, że została wygenerowana maszynowo, jest zabronione: oznaczaj wideo wygenerowane przez AI przy publikacji (pełna lista: `docs/LISANS_UYARISI.md`). Otrzymany plik `.avi` nie ma etykiety „wygenerowane przez AI”; w sprawdzonych przez nas plikach pole komentarza zawiera prompt, seed i nazwy plików modelu, więc przy udostępnianiu trafiają razem z plikiem ([ETHICS.md](ETHICS.md)).
 - **III (ostatni akapit):** możesz dodać własne prawa autorskie do swoich modyfikacji, ale nie możesz narzucać dodatkowych ani odmiennych warunków używania i dystrybucji; zasady terytorialne nadal obowiązują.
 
 **Warunki komercyjne (IV)**
@@ -268,4 +270,4 @@ Nazwy przebiegów używane w nawiasach (nasze własne nazwy, nie pliki tego repo
 - **Test w czystym folderze przed nami:** skrypty instalacji i uruchomienia nie zostały jeszcze sprawdzone z pustego folderu wyłącznie według tej instrukcji; sekcja zostanie zaktualizowana, gdy test (łącznie z bajtowym porównaniem 56 klatek z wzorcem) zostanie zapisany.
 - Wygenerowane wideo nie są tu dostarczane.
 
-<!-- i18n-source: README.md sha256:cdeddf10eb78 -->
+<!-- i18n-source: README.md sha256:74a8baf10d97 -->

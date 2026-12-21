@@ -61,6 +61,8 @@ VideoTurko：一套 stable-diffusion.cpp 内存补丁与运行方案，让 4 GB 
 | 系统变慢、出现交换（#18） | 引擎约占用 10-11 GB 内存；请关闭浏览器和其他程序。 |
 | sha256 不匹配 / 下载失败 | 通常是下载被中断：重新运行同一条命令，已校验的文件会被跳过。 |
 
+只运行本仓库文档中写明的命令；如果对评论中发布的命令或文件没有把握，请先提问。本项目唯一的官方地址： <https://github.com/alexturkey/VideoTurko>
+
 **遇到困难或感兴趣?** [`SUPPORT.md`](SUPPORT.md)(去哪里提问;回复时间是目标,不是承诺)· [`PRIVACY.md`](PRIVACY.md)(无遥测;网络仅用于下载引擎和模型,来自列出的主机)· [`SECURITY.md`](SECURITY.md)(私下报告)· [`CONTRIBUTING.md`](CONTRIBUTING.md)(5 步完成第一个 pull request;文档和脚本无需 GPU)。
 
 ### v0.1.1 新增：更多选项（详情：`AGENTS.md`、`docs/SIK_HATALAR.md` 19-23）
@@ -211,7 +213,7 @@ Needs: an NVIDIA driver (`nvidia-smi` works; 4 GB of VRAM or more), the CUDA Too
 - **III.1：** 向每位接收者提供一份许可证副本。**III.2：** 在修改过的文件上加注明显的声明。
 - **III.3：** 鼓励（非强制）：“Powered by MiniMax H3”声明、在生成的文件上加 AI 生成标识、公开的说明文章。
 - **III.4：** 分发时必须附带 NOTICE 文件，内容为："MiniMax H3 is licensed under the MiniMax H3 Community License Agreement, Copyright © 2026 MiniMax. All Rights Reserved."
-- **Exhibit A-12：** 禁止在不明确披露内容由机器生成的情况下，将其发布到任何公开环境：发布 AI 生成的视频时请加以标注（完整列表：`docs/LISANS_UYARISI.md`）。
+- **Exhibit A-12：** 禁止在不明确披露内容由机器生成的情况下，将其发布到任何公开环境：发布 AI 生成的视频时请加以标注（完整列表：`docs/LISANS_UYARISI.md`）。 生成的 `.avi` 不带"AI 生成"标记；在我们检查过的文件中，其注释字段包含提示词、种子和模型文件名，因此分享文件时这些信息会一并带出（[ETHICS.md](ETHICS.md)）。
 - **III（最后一段）：** 你可以为自己的修改部分添加自己的版权声明，但不得对使用/分发附加额外或不同的条款；地域规则依然适用。
 
 **商业条款（IV）**
@@ -268,4 +270,4 @@ Needs: an NVIDIA driver (`nvidia-smi` works; 4 GB of VRAM or more), the CUDA Too
 - **clean-root 测试待完成：** 安装和运行脚本尚未仅按这些说明从空文件夹验证过；当该测试（包括与基准的 56 帧字节比较）记录完成后，本节会随之更新。
 - 这里不附带任何生成的视频。
 
-<!-- i18n-source: README.md sha256:cdeddf10eb78 -->
+<!-- i18n-source: README.md sha256:74a8baf10d97 -->

@@ -61,6 +61,8 @@ Felrader från våra skript bär en stabil kod, till exempel `HATA: [VT-E-DLL] .
 | Systemet blir segt, swappar (#18) | Motorn använder cirka 10-11 GB RAM; stäng webbläsare och andra program. |
 | sha256-avvikelse / nedladdningen misslyckades | Oftast en avbruten nedladdning: kör samma kommando igen, verifierade filer hoppas över. |
 
+Kör bara de kommandon som står i det här repositoriets dokument; är du osäker på ett kommando eller en fil från en kommentar, fråga först. Projektets enda officiella adress är <https://github.com/alexturkey/VideoTurko>
+
 **Har du kört fast eller är nyfiken?** [`SUPPORT.md`](SUPPORT.md) (var du frågar; svarstider är mål, inte åtaganden) · [`PRIVACY.md`](PRIVACY.md) (ingen telemetri; nätverket används bara för att ladda ner motorn och modellerna, från listade värdar) · [`SECURITY.md`](SECURITY.md) (privat rapportering) · [`CONTRIBUTING.md`](CONTRIBUTING.md) (första pull request i 5 steg; ingen GPU behövs för dokument och skript).
 
 ### Nytt i v0.1.1: fler alternativ (detaljer: `AGENTS.md`, `docs/SIK_HATALAR.md` 19-23)
@@ -211,7 +213,7 @@ MIT-licensen för det här förrådet täcker inte modellvikterna; se [`NOTICE`]
 - **III.1:** Ge varje mottagare en kopia av licensen. **III.2:** Märk ändrade filer med tydliga meddelanden.
 - **III.3:** Uppmuntras (inte obligatoriskt): notisen "Powered by MiniMax H3", en identifierare för AI-generering på producerade filer, en offentlig beskrivning.
 - **III.4:** Distributioner MÅSTE åtföljas av en NOTICE-fil med: "MiniMax H3 is licensed under the MiniMax H3 Community License Agreement, Copyright © 2026 MiniMax. All Rights Reserved."
-- **Exhibit A-12:** att publicera innehåll i någon offentlig miljö utan att tydligt ange att det är maskingenererat är förbjudet: märk AI-genererade videor när du publicerar dem (hela listan: `docs/LISANS_UYARISI.md`).
+- **Exhibit A-12:** att publicera innehåll i någon offentlig miljö utan att tydligt ange att det är maskingenererat är förbjudet: märk AI-genererade videor när du publicerar dem (hela listan: `docs/LISANS_UYARISI.md`). `.avi`-filen du får har ingen märkning ”AI-genererad”; i de filer vi kontrollerade innehåller kommentarsfältet prompten, seed-värdet och modellfilernas namn, så de följer med när du delar filen ([ETHICS.md](ETHICS.md)).
 - **III (sista stycket):** Du får lägga till din egen upphovsrätt för dina ändringar men får inte ställa ytterligare eller avvikande villkor för användning/distribution; territoriereglerna gäller fortfarande.
 
 **Kommersiella villkor (IV)**
@@ -268,4 +270,4 @@ Körningsnamn som används inom hakparentes (våra egna körningsnamn, inte file
 - **Test i tom rotmapp återstår:** installations- och körskripten har ännu inte verifierats från en tom mapp med enbart de här instruktionerna; det här avsnittet uppdateras när det testet (inklusive en byte-jämförelse med 56 bildrutor mot referensen) är dokumenterat.
 - Inga genererade videor levereras här.
 
-<!-- i18n-source: README.md sha256:cdeddf10eb78 -->
+<!-- i18n-source: README.md sha256:74a8baf10d97 -->

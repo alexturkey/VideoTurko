@@ -61,6 +61,8 @@ Liniile de eroare ale scripturilor noastre poartă un cod stabil, de exemplu `HA
 | Sistemul încetinește, swapping (#18) | Motorul folosește aproximativ 10-11 GB de RAM; închideți browserele și celelalte programe. |
 | sha256 diferit / descărcare eșuată | De obicei o descărcare întreruptă: rulați aceeași comandă din nou, fișierele verificate sunt sărite. |
 
+Rulați doar comenzile scrise în documentele acestui depozit; dacă nu sunteți sigur de o comandă sau un fișier dintr-un comentariu, întrebați mai întâi. Singura adresă oficială a acestui proiect este <https://github.com/alexturkey/VideoTurko>
+
 **Blocat sau curios?** [`SUPPORT.md`](SUPPORT.md) (unde puteți întreba; timpii de răspuns sunt ținte, nu angajamente) · [`PRIVACY.md`](PRIVACY.md) (fără telemetrie; rețeaua este folosită doar pentru descărcarea motorului și a modelelor, de la gazdele listate) · [`SECURITY.md`](SECURITY.md) (raportare privată) · [`CONTRIBUTING.md`](CONTRIBUTING.md) (primul pull request în 5 pași; pentru documente și scripturi nu este nevoie de GPU).
 
 ### Nou în v0.1.1: mai multe opțiuni (detalii: `AGENTS.md`, `docs/SIK_HATALAR.md` 19-23)
@@ -211,7 +213,7 @@ Licența MIT a acestui depozit nu acoperă ponderile modelului; vedeți [`NOTICE
 - **III.1:** Dați fiecărui destinatar o copie a licenței. **III.2:** Marcați fișierele modificate cu notificări vizibile.
 - **III.3:** Încurajat (nu obligatoriu): mențiunea „Powered by MiniMax H3”, un identificator de generare AI pe fișierele produse, o prezentare publică.
 - **III.4:** Distribuirile TREBUIE însoțite de un fișier NOTICE cu: „MiniMax H3 is licensed under the MiniMax H3 Community License Agreement, Copyright © 2026 MiniMax. All Rights Reserved.”
-- **Exhibit A-12:** publicarea de conținut în orice mediu public fără a dezvălui clar că este generat de mașină este interzisă: etichetați videoclipurile generate de AI când le publicați (lista completă: `docs/LISANS_UYARISI.md`).
+- **Exhibit A-12:** publicarea de conținut în orice mediu public fără a dezvălui clar că este generat de mașină este interzisă: etichetați videoclipurile generate de AI când le publicați (lista completă: `docs/LISANS_UYARISI.md`). Fișierul `.avi` obținut nu poartă nicio etichetă „generat de IA”; în fișierele verificate de noi, câmpul de comentariu conține promptul, seed-ul și numele fișierelor de model, așa că ele pleacă odată cu fișierul când îl distribuiți ([ETHICS.md](ETHICS.md)).
 - **III (ultimul paragraf):** Puteți adăuga propriul copyright pentru modificările dumneavoastră, dar nu puteți impune termeni suplimentari sau diferiți privind folosirea/distribuirea; regulile teritoriale se aplică în continuare.
 
 **Condiții comerciale (IV)**
@@ -268,4 +270,4 @@ Numele de rulări folosite între paranteze (numele noastre proprii de rulări, 
 - **Testul în folder curat este în așteptare:** scripturile de instalare și rulare nu au fost încă verificate dintr-un folder gol, folosind numai aceste instrucțiuni; această secțiune se va actualiza când testul (inclusiv o comparare la nivel de octet pe 56 de cadre cu referința) va fi înregistrat.
 - Nu se livrează aici videoclipuri generate.
 
-<!-- i18n-source: README.md sha256:cdeddf10eb78 -->
+<!-- i18n-source: README.md sha256:74a8baf10d97 -->

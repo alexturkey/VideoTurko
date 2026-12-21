@@ -61,6 +61,8 @@ Betiklerimizin hata satırları sabit bir kod taşır, örneğin `HATA: [VT-E-DL
 | Sistem yavaşladı, takas (#18) | Motor yaklaşık 10-11 GB RAM kullanır; tarayıcı ve diğer programları kapatın. |
 | sha256 tutmadı / indirme başarısız | Genelde yarım kalan indirme: aynı komutu tekrar çalıştırın, doğrulanmış dosyalar atlanır. |
 
+Yalnız bu repodaki belgelerde yazan komutları çalıştırın; yorumdaki komut ya da dosyadan emin değilseniz sorun. Bu projenin tek resmî adresi: <https://github.com/alexturkey/VideoTurko>
+
 **Takıldınız mı, merak mı ediyorsunuz?** [`SUPPORT.md`](SUPPORT.md) (nereye sorulur; yanıt süreleri hedeftir, taahhüt değil) · [`PRIVACY.md`](PRIVACY.md) (telemetri yok; ağ yalnız motoru ve modelleri indirmek için, listelenen sunuculardan kullanılır) · [`SECURITY.md`](SECURITY.md) (özel bildirim) · [`CONTRIBUTING.md`](CONTRIBUTING.md) (5 adımda ilk pull request; belge ve betik için GPU gerekmez).
 
 ### v0.1.1 ile gelenler: yeni seçenekler (ayrıntı: `AGENTS.md`, `docs/SIK_HATALAR.md` 19-23)
@@ -204,7 +206,7 @@ Bu deponun MIT lisansı model ağırlıklarını kapsamaz; bkz. [`NOTICE`](NOTIC
 - **III.1:** Her alıcıya lisansın kopyasını verin. **III.2:** Değiştirdiğiniz dosyalara belirgin değişiklik notu koyun.
 - **III.3:** Teşvik edilir (zorunlu değil): ürüne "Powered by MiniMax H3" notu, üretilen dosyalara yapay zekâ etiketi, herkese açık bir yazı.
 - **III.4:** Dağıtıma şu metni içeren bir NOTICE dosyası eşlik ETMEK ZORUNDADIR: "MiniMax H3 is licensed under the MiniMax H3 Community License Agreement, Copyright © 2026 MiniMax. All Rights Reserved."
-- **Ek A-12:** makine üretimi olduğunu açıkça söylemeden herkese açık ortama içerik yayma yasaktır: yapay zekâ ile üretilen videoları yayımlarken etiketleyin (tam liste: `docs/LISANS_UYARISI.md`).
+- **Ek A-12:** makine üretimi olduğunu açıkça söylemeden herkese açık ortama içerik yayma yasaktır: yapay zekâ ile üretilen videoları yayımlarken etiketleyin (tam liste: `docs/LISANS_UYARISI.md`). Elde ettiğiniz `.avi` dosyasında "yapay zekâ üretimi" etiketi yoktur; baktığımız dosyalarda yorum alanında istem, tohum ve model dosyası adları duruyor, yani dosyayı paylaşırsanız onlar da gider ([ETHICS.md](ETHICS.md)).
 - **III (son paragraf):** Değişikliklerinize kendi telifinizi koyabilirsiniz ama kullanım/dağıtım için ek ya da farklı şart koyamazsınız; bölge kuralları geçerli kalır.
 
 **Ticari şartlar (IV)**
@@ -261,4 +263,4 @@ Köşeli parantezde geçen koşu adları (bize ait koşu adları, bu depoda dosy
 - **Temiz kök testi bekliyor:** kurulum ve çalıştırma betikleri boş klasörde yalnız bu talimatla henüz doğrulanmadı; test (56 karede referansa bayt kıyası dahil) kaydedilince bu bölüm güncellenir.
 - Çıktı videolar depoda yok.
 
-<!-- i18n-source: README.md sha256:cdeddf10eb78 -->
+<!-- i18n-source: README.md sha256:74a8baf10d97 -->

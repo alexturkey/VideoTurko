@@ -61,6 +61,8 @@ Error lines from our scripts carry a stable code, for example `HATA: [VT-E-DLL] 
 | System slows, swapping (#18) | The engine uses about 10-11 GB RAM; close browsers and other programs. |
 | sha256 mismatch / download failed | Usually an interrupted download: run the same command again, verified files are skipped. |
 
+Run only the commands written in this repository's documents; if you are unsure about a command or file posted in a comment, ask first. The only official address of this project is <https://github.com/alexturkey/VideoTurko>
+
 **Stuck or curious?** [`SUPPORT.md`](SUPPORT.md) (where to ask; reply times are goals, not commitments) · [`PRIVACY.md`](PRIVACY.md) (no telemetry; the network is used only to download the engine and models, from listed hosts) · [`SECURITY.md`](SECURITY.md) (private reporting) · [`CONTRIBUTING.md`](CONTRIBUTING.md) (first pull request in 5 steps; no GPU needed for docs and scripts).
 
 ### New in v0.1.1: more options (details: `AGENTS.md`, `docs/SIK_HATALAR.md` 19-23)
@@ -204,7 +206,7 @@ The MIT license of this repository does not cover the model weights; see [`NOTIC
 - **III.1:** Give every recipient a copy of the license. **III.2:** Mark modified files with prominent notices.
 - **III.3:** Encouraged (not mandatory): "Powered by MiniMax H3" notice, AI-generation identifier on produced files, a public write-up.
 - **III.4:** Distributions MUST be accompanied by a NOTICE file with: "MiniMax H3 is licensed under the MiniMax H3 Community License Agreement, Copyright © 2026 MiniMax. All Rights Reserved."
-- **Exhibit A-12:** publishing content to any public environment without clearly disclosing that it is machine-generated is prohibited: label AI-generated videos when you publish them (full list: `docs/LISANS_UYARISI.md`).
+- **Exhibit A-12:** publishing content to any public environment without clearly disclosing that it is machine-generated is prohibited: label AI-generated videos when you publish them (full list: `docs/LISANS_UYARISI.md`). The `.avi` you get carries no "AI-generated" label; in the files we checked, its comment field holds the prompt, the seed and the model file names, so they travel with the file when you share it ([ETHICS.md](ETHICS.md)).
 - **III (last paragraph):** You may add your own copyright to your modifications but may not impose additional or different terms on use/distribution; territory rules still apply.
 
 **Commercial terms (IV)**

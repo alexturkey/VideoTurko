@@ -61,6 +61,8 @@ A szkriptjeink hibasorai állandó kódot viselnek, például `HATA: [VT-E-DLL] 
 | A rendszer lelassul, lapozás van (#18) | A motor kb. 10-11 GB RAM-ot használ; zárd be a böngészőket és a többi programot. |
 | sha256-eltérés / a letöltés sikertelen | Általában megszakadt a letöltés: futtasd újra ugyanazt a parancsot, az ellenőrzött fájlokat kihagyja. |
 
+Csak az ebben a tárolóban lévő dokumentumokban szereplő parancsokat futtassa; ha egy hozzászólásban közölt parancsban vagy fájlban nem biztos, előbb kérdezzen. A projekt egyetlen hivatalos címe: <https://github.com/alexturkey/VideoTurko>
+
 **Elakadtál, vagy kíváncsi vagy?** [`SUPPORT.md`](SUPPORT.md) (hol kérdezz; a válaszidők célok, nem vállalások) · [`PRIVACY.md`](PRIVACY.md) (nincs telemetria; a hálózatot csak a motor és a modellek letöltésére használjuk, a felsorolt gazdákról) · [`SECURITY.md`](SECURITY.md) (privát bejelentés) · [`CONTRIBUTING.md`](CONTRIBUTING.md) (az első pull request 5 lépésben; dokumentumokhoz és szkriptekhez nem kell GPU).
 
 ### Újdonságok a v0.1.1-ben: további kapcsolók (részletek: `AGENTS.md`, `docs/SIK_HATALAR.md` 19-23)
@@ -211,7 +213,7 @@ A tárhely MIT licence nem terjed ki a modellsúlyokra; lásd: [`NOTICE`](NOTICE
 - **III.1:** adj minden átvevőnek egy másolatot a licencről. **III.2:** jelöld a módosított fájlokat feltűnő közleményekkel.
 - **III.3:** Ajánlott (nem kötelező): "Powered by MiniMax H3" közlemény, MI-generálásra utaló azonosító az elkészített fájlokon, nyilvános ismertető.
 - **III.4:** a terjesztést KÖTELEZŐEN kísérnie kell egy NOTICE fájlnak ezzel a szöveggel: "MiniMax H3 is licensed under the MiniMax H3 Community License Agreement, Copyright © 2026 MiniMax. All Rights Reserved."
-- **Exhibit A-12:** tilos tartalmat bármely nyilvános környezetben közzétenni anélkül, hogy egyértelműen jeleznéd, hogy gépi generálású: a közzétett MI-generált videókat jelöld meg (teljes lista: `docs/LISANS_UYARISI.md`).
+- **Exhibit A-12:** tilos tartalmat bármely nyilvános környezetben közzétenni anélkül, hogy egyértelműen jeleznéd, hogy gépi generálású: a közzétett MI-generált videókat jelöld meg (teljes lista: `docs/LISANS_UYARISI.md`). Az elkészült `.avi` fájl nem visel „MI által generált” jelölést; az általunk ellenőrzött fájlokban a megjegyzés mező tartalmazza a promptot, a seedet és a modellfájlok nevét, így ezek megosztáskor a fájllal együtt mennek ([ETHICS.md](ETHICS.md)).
 - **III (utolsó bekezdés):** a módosításaidhoz hozzáadhatod saját szerzői jogodat, de nem szabhatsz további vagy eltérő feltételeket a használatra és terjesztésre; a területi szabályok továbbra is érvényesek.
 
 **Kereskedelmi feltételek (IV)**
@@ -268,4 +270,4 @@ A szögletes zárójelben használt futásnevek (saját elnevezéseink, nem a t�
 - **A tiszta mappás teszt hátravan:** a telepítő és futtató szkripteket még nem ellenőriztük üres mappából kizárólag ezen útmutató alapján; ezt a szakaszt frissítjük, amikor a teszt (köztük az 56 képkockás bájtösszehasonlítás a referenciával) rögzítésre kerül.
 - Generált videókat itt nem mellékelünk.
 
-<!-- i18n-source: README.md sha256:cdeddf10eb78 -->
+<!-- i18n-source: README.md sha256:74a8baf10d97 -->

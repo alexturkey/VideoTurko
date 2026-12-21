@@ -61,6 +61,8 @@ Foutregels van onze scripts dragen een vaste code, bijvoorbeeld `HATA: [VT-E-DLL
 | Systeem wordt traag, swapping (#18) | De engine gebruikt ongeveer 10-11 GB RAM; sluit browsers en andere programma's. |
 | sha256-mismatch / download mislukt | Meestal een onderbroken download: voer dezelfde opdracht opnieuw uit, geverifieerde bestanden worden overgeslagen. |
 
+Voer alleen de opdrachten uit die in de documenten van deze repository staan; twijfelt u aan een opdracht of bestand uit een reactie, vraag het dan eerst. Het enige officiële adres van dit project is <https://github.com/alexturkey/VideoTurko>
+
 **Vast of nieuwsgierig?** [`SUPPORT.md`](SUPPORT.md) (waar je vragen stelt; reactietijden zijn doelen, geen toezeggingen) · [`PRIVACY.md`](PRIVACY.md) (geen telemetrie; het netwerk wordt alleen gebruikt om de engine en modellen te downloaden, van de vermelde hosts) · [`SECURITY.md`](SECURITY.md) (privémelding) · [`CONTRIBUTING.md`](CONTRIBUTING.md) (eerste pull request in 5 stappen; voor documenten en scripts is geen GPU nodig).
 
 ### Nieuw in v0.1.1: meer opties (details: `AGENTS.md`, `docs/SIK_HATALAR.md` 19-23)
@@ -211,7 +213,7 @@ De MIT-licentie van deze repository dekt de modelgewichten niet; zie [`NOTICE`](
 - **III.1:** Geef elke ontvanger een kopie van de licentie. **III.2:** Markeer gewijzigde bestanden met duidelijke vermeldingen.
 - **III.3:** Aangemoedigd (niet verplicht): de vermelding "Powered by MiniMax H3", een AI-generatie-identificatie op geproduceerde bestanden, een openbare toelichting.
 - **III.4:** Distributies MOETEN vergezeld gaan van een NOTICE-bestand met: "MiniMax H3 is licensed under the MiniMax H3 Community License Agreement, Copyright © 2026 MiniMax. All Rights Reserved."
-- **Exhibit A-12:** het publiceren van content in een openbare omgeving zonder duidelijk te vermelden dat die door een machine is gegenereerd is verboden: label AI-gegenereerde video's wanneer je ze publiceert (volledige lijst: `docs/LISANS_UYARISI.md`).
+- **Exhibit A-12:** het publiceren van content in een openbare omgeving zonder duidelijk te vermelden dat die door een machine is gegenereerd is verboden: label AI-gegenereerde video's wanneer je ze publiceert (volledige lijst: `docs/LISANS_UYARISI.md`). De `.avi` die u krijgt, draagt geen label "door AI gegenereerd"; in de bestanden die we controleerden staan in het commentaarveld de prompt, de seed en de namen van de modelbestanden, dus die gaan mee als u het bestand deelt ([ETHICS.md](ETHICS.md)).
 - **III (laatste alinea):** Je mag je eigen auteursrecht op je wijzigingen vermelden, maar je mag geen aanvullende of afwijkende voorwaarden voor gebruik/distributie opleggen; de gebiedsregels blijven gelden.
 
 **Commerciële voorwaarden (IV)**
@@ -268,4 +270,4 @@ Gebruikte runnamen tussen haakjes (onze eigen runnamen, geen bestanden in deze r
 - **Clean-root-test staat nog open:** de installatie- en runscripts zijn nog niet vanuit een lege map geverifieerd met alleen deze instructies; deze sectie wordt bijgewerkt wanneer die test (inclusief een bytevergelijking van 56 frames met de referentie) is vastgelegd.
 - Hier worden geen gegenereerde video's meegeleverd.
 
-<!-- i18n-source: README.md sha256:cdeddf10eb78 -->
+<!-- i18n-source: README.md sha256:74a8baf10d97 -->
