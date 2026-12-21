@@ -8,10 +8,12 @@ ikinci kez yazmama, gecersiz olay. Mutasyon: dil tablosu bozulunca ve bot filtre
 (kapi kendini yakalamiyorsa yesil sayilmaz). Ag yok, GPU yok, yazim yalniz gecici klasorde.
 Kaynakta gorunmez/bidi karakter YOK (Arapca/Hintce metinler duz harf; ZWNJ/ZWJ/isaret karakterleri kullanilmaz).
 """
+import datetime
 import importlib.util
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -393,6 +395,73 @@ class IkinciKez(unittest.TestCase):
 
     def test_numara_cikisi(self):
         self.assertEqual(calistir(olay(n=42), '--numara')[:2], (0, '42\n'))
+
+
+def pr_kaydi(n, zaman, login='yeni', tur='User', iliski='NONE', **ek):
+    k = {'number': n, 'created_at': zaman, 'title': 'Fix', 'body': 'x', 'author_association': iliski,
+         'user': {'login': login, 'type': tur}, 'base': {'repo': {'owner': {'login': 'alexturkey'}}}}
+    k.update(ek)
+    return k
+
+
+class ZamanlanmisTarama(unittest.TestCase):
+    SIMDI = datetime.datetime(2027, 1, 20, tzinfo=datetime.timezone.utc)
+
+    def secilen(self, liste, simdi=None):
+        return [e['pull_request']['number'] for e in MOD.adaylar(liste, simdi or self.SIMDI)]
+
+    def test_yalniz_yeni_insan_prleri_en_eski_once(self):
+        liste = [pr_kaydi(9, '2027-01-19T00:00:00Z', merged_at='2027-01-19T01:00:00Z', state='closed'),
+                 pr_kaydi(8, '2027-01-10T00:00:00Z'),
+                 pr_kaydi(7, '2027-01-01T00:00:00Z'),                       # pencere disi
+                 pr_kaydi(6, '2027-01-19T00:00:00Z', login='dependabot[bot]', tur='Bot'),
+                 pr_kaydi(5, '2027-01-19T00:00:00Z', login='alexturkey', iliski='OWNER'),
+                 pr_kaydi(4, '2027-01-19T00:00:00Z', login='a;rm -rf x'),   # gecersiz ad: atlanir, digerleri surer
+                 pr_kaydi(3, None), 'bozuk']
+        self.assertEqual(self.secilen(liste), [8, 9])
+
+    def test_yayindan_once_acilana_yazilmaz(self):
+        simdi = datetime.datetime(2026, 12, 23, tzinfo=datetime.timezone.utc)
+        self.assertEqual(self.secilen([pr_kaydi(49, '2026-12-07T15:36:01Z'), pr_kaydi(50, '2026-12-22T10:00:00Z')], simdi), [50])
+
+    def test_is_akisi_tavan_ve_ikinci_kez(self):
+        """karsilama.yml'nin run blogu sahte `gh` ile kosar: kosu basina 3 yorum, isaretli konuya yazmaz, dis metin calismaz."""
+        bash = 'C:/Program Files/Git/bin/bash.exe' if os.name == 'nt' else shutil.which('bash')
+        if not bash or not os.path.exists(bash):
+            self.skipTest('bash yok')
+        kok = os.path.dirname(os.path.dirname(BURASI))
+        with open(os.path.join(kok, '.github', 'workflows', 'karsilama.yml'), encoding='utf-8') as f:
+            blok = f.read().replace('\r\n', '\n').split('        run: |\n', 1)[1]
+        blok = '\n'.join(s[10:] for s in blok.split('\n'))
+        simdi = datetime.datetime.now(datetime.timezone.utc)
+        zaman = simdi.strftime('%Y-%m-%dT%H:%M:%SZ')
+        liste = [pr_kaydi(n, zaman, title='$(touch SIZDI)', body='`touch SIZDI`') for n in (1, 2, 3, 4, 5)]
+        sahte = (
+            'gh() {\n'
+            '  case "$*" in\n'
+            '    *"-X POST"*) echo "$4" >> gonderilen.txt ;;\n'
+            '    *"/pulls?"*) cat liste.json ;;\n'
+            '    *"issues/1/comments"*) echo "<!-- vt-karsilama -->" ;;\n'
+            '    *) : ;;\n'
+            '  esac\n'
+            '}\n'
+            'python3() { "$GERCEK_PY" -B "$@"; }\n')
+        with tempfile.TemporaryDirectory() as d:
+            os.makedirs(os.path.join(d, 'scripts'))
+            with open(os.path.join(d, 'scripts', 'karsilama.py'), 'w', encoding='utf-8') as f:   # yayin tarihi testte geriye alinir
+                f.write(kaynak().replace(MOD.BASLANGIC, '2000-01-01T00:00:00Z'))
+            with open(os.path.join(d, 'liste.json'), 'w', encoding='utf-8') as f:
+                json.dump(liste, f)
+            with open(os.path.join(d, 'kos.sh'), 'w', encoding='utf-8', newline='\n') as f:
+                f.write(sahte + blok)
+            env = dict(os.environ, GITHUB_EVENT_NAME='schedule', GITHUB_REPOSITORY='alexturkey/VideoTurko',
+                       RUNNER_TEMP='.', GERCEK_PY=sys.executable.replace('\\', '/'))
+            r = subprocess.run([bash, '--noprofile', '--norc', '-eo', 'pipefail', 'kos.sh'], cwd=d, env=env, capture_output=True, timeout=120)
+            self.assertEqual(r.returncode, 0, r.stderr.decode('utf-8', 'replace'))
+            with open(os.path.join(d, 'gonderilen.txt'), encoding='utf-8') as f:
+                gonderilen = f.read().split()
+            self.assertEqual(gonderilen, ['repos/alexturkey/VideoTurko/issues/%d/comments' % n for n in (2, 3, 4)])
+            self.assertFalse(os.path.exists(os.path.join(d, 'SIZDI')))
 
 
 if __name__ == '__main__':

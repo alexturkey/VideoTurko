@@ -27,7 +27,7 @@ def komut_satirlari(metin):
     return [s for s in metin.splitlines() if not s.lstrip().startswith('#')]
 
 
-KARSILAMA = 'karsilama.yml'   # PR'a yorum icin ayricalikli tetik kullanan TEK is akisi; kurallari KarsilamaIsAkisi sinifinda
+KARSILAMA = 'karsilama.yml'   # yazma izinli TEK is akisi; kurallari KarsilamaIsAkisi sinifinda
 
 
 def genel_akislar():
@@ -40,13 +40,17 @@ def karsilama_ihlalleri(metin):
     metin = metin.replace('\r\n', '\n')
     satirlar = komut_satirlari(metin)
     govde = '\n'.join(satirlar)
-    # tetikler: yalniz issues ve pull_request_target, ikisi de yalniz types: [opened]
+    # tetikler: yalniz issues (types: [opened]) ve schedule (saatte en cok bir)
     m = re.search(r'(?m)^on:\s*\n((?:[ \t]+.*\n?|\n)+)', govde)
     tetikler = re.findall(r'(?m)^  ([A-Za-z_]+):\s*$', m.group(1)) if m else []
-    if sorted(tetikler) != ['issues', 'pull_request_target']:
-        ih.append('tetikler yalniz issues ve pull_request_target olmali: %s' % tetikler)
-    if len(re.findall(r'(?m)^    types:\s*\[opened\]\s*$', govde)) != 2:
-        ih.append('her tetik yalniz types: [opened] olmali')
+    if sorted(tetikler) != ['issues', 'schedule']:
+        ih.append('tetikler yalniz issues ve schedule olmali: %s' % tetikler)
+    if len(re.findall(r'(?m)^    types:\s*\[opened\]\s*$', govde)) != 1:
+        ih.append('issues tetigi yalniz types: [opened] olmali')
+    if not re.search(r"(?m)^    - cron:\s*'\d{1,2} \S+ \* \* \*'\s*$", govde):
+        ih.append('cron saatte en cok bir olmali')
+    if not re.search(r'(?m)^\s*TAVAN=[1-5]\s*$', govde) or '-ge "$TAVAN"' not in govde:
+        ih.append('kosu basina yorum tavani yok')
     # izinler: tam olarak bu uc satir
     m = re.search(r'(?m)^permissions:\s*\n((?:[ \t]+\S.*\n?)+)', govde)
     izin = dict(re.findall(r'(?m)^\s+([\w-]+):\s*(\S+)\s*$', m.group(1))) if m else {}
@@ -79,7 +83,7 @@ def karsilama_ihlalleri(metin):
         ih.append('yorum govdesi dosyadan (@) verilmeli')
     if not re.search(r'(?m)^\s*gh api -X POST "repos/\$GITHUB_REPOSITORY/issues/\$N/comments" -F "body=@', govde):
         ih.append('yorum gh api ile, govde dosyadan atilmali')
-    if 'karsilama.py --yorumlar' not in govde:
+    if '--yorumlar' not in govde:
         ih.append('ikinci kez yazmama adimi (--yorumlar) yok')
     if re.search(r'(?i)\b(cu' + r'rl|w' + r'get|Invoke-Web' + r'Request|self-hosted)\b', govde):
         ih.append('curl/wget/self-hosted')
@@ -97,8 +101,8 @@ class IsAkisiKurallari(unittest.TestCase):
         for y in genel_akislar():   # karsilama.yml ayri sinifta, dar kosullarla
             for s in komut_satirlari(oku(y)):
                 self.assertIsNone(yasak.search(s), '%s: ayricalikli/yorum tetigi: %s' % (os.path.basename(y), s.strip()))
-        # karsilama.yml'de de yalniz issues + pull_request_target izinli; digerleri yasak
-        yasak2 = re.compile(r'\b(workflow_' + r'run|issue_comment|discussion|repository_dispatch|workflow_dispatch)\b')
+        # karsilama.yml dahil HER akista yasak
+        yasak2 = re.compile(r'\b(pull_request_' + r'target|workflow_' + r'run|issue_comment|discussion|repository_dispatch|workflow_dispatch)\b')
         for y in is_akislari():
             for s in komut_satirlari(oku(y)):
                 self.assertIsNone(yasak2.search(s), '%s: yasak tetik: %s' % (os.path.basename(y), s.strip()))
@@ -156,14 +160,13 @@ class IsAkisiKurallari(unittest.TestCase):
 
 
 class KarsilamaIsAkisi(unittest.TestCase):
-    """karsilama.yml: ayricalikli tetik YALNIZ burada ve YALNIZ su kosullarla (taban dal checkout'u, dar izin, ifade yok, SHA'li eylem)."""
+    """karsilama.yml: yazma izni YALNIZ burada ve YALNIZ su kosullarla (PR tetigi yok, dar izin, ifade yok, tavan, SHA'li eylem)."""
     def test_dosya_var_ve_temiz(self):
         self.assertTrue(os.path.isfile(os.path.join(WF, KARSILAMA)), KARSILAMA + ' yok')
         self.assertEqual(karsilama_ihlalleri(oku('.github', 'workflows', KARSILAMA)), [])
 
-    def test_ayricalikli_tetik_baska_dosyada_yok(self):
-        # denetim.yml dahil karsilama disindaki her akis hala yasakli
-        for y in genel_akislar():
+    def test_ayricalikli_tetik_hicbir_dosyada_yok(self):
+        for y in is_akislari():
             self.assertNotRegex('\n'.join(komut_satirlari(oku(y))), r'pull_request_' + r'target')
 
     def test_kural_kotu_ornekleri_yakalar(self):
@@ -178,7 +181,10 @@ class KarsilamaIsAkisi(unittest.TestCase):
             'fazla izin': iyi.replace('  pull-requests: write\n', '  pull-requests: write\n  actions: write\n'),
             'contents write': iyi.replace('  contents: read\n', '  contents: write\n'),
             'write-all': iyi.replace('permissions:\n  contents: read\n  issues: write\n  pull-requests: write\n', 'permissions: write-all\n'),
-            'fazla tetik': iyi.replace('  pull_request_target:\n', '  issue_comment:\n    types: [opened]\n  pull_request_target:\n'),
+            'fazla tetik': iyi.replace('  schedule:\n', '  issue_comment:\n    types: [opened]\n  schedule:\n'),
+            'ayricalikli tetik geri gelir': iyi.replace('  schedule:\n', '  pull_request_' + 'target:\n    types: [opened]\n  schedule:\n'),
+            'dakikada bir': iyi.replace("cron: '23 * * * *'", "cron: '* * * * *'"),
+            'tavan yok': iyi.replace('TAVAN=3', 'TAVAN=999'),
             'tum turler': iyi.replace('types: [opened]', 'types: [opened, synchronize]', 1),
             'run icinde olay': iyi.replace('          set -eu\n', '          set -eu\n          echo "${{ github.event.pull_request.title }}"\n'),
             'run icinde baska ifade': iyi.replace('          set -eu\n', '          set -eu\n          echo "${{ github.repository }}"\n'),

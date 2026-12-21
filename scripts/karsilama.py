@@ -7,10 +7,12 @@ Kullanici karari (2026-11-21): "Karsilama yapmaliyiz ... tespit edebiliyorsak di
   python -I scripts/karsilama.py --numara             # yorum atilacaksa issue/PR numarasini yazar, atlanacaksa bos
   python -I scripts/karsilama.py --yazar              # yorum atilacaksa yazar adini (dogrulanmis) yazar, atlanacaksa bos
   python -I scripts/karsilama.py --yorumlar DOSYA     # DOSYA'da gizli isaret varsa (ikinci kez) govde bos
+  python -I scripts/karsilama.py --tara PRLER.json --cikis-dizini D   # PR listesinden (gh api .../pulls) karsilanacak her PR icin D'ye olay dosyasi
+  python -I scripts/karsilama.py --olay DOSYA ...     # olay dosyasi GITHUB_EVENT_PATH yerine
   KARSILAMA_KONUM="..." ya da --konum "..."           # yazarin herkese acik profil konumu (yalniz ipucu; agi is akisi cagirir)
 
 Ne yapar / yapmaz:
-  - Yalniz GITHUB_EVENT_PATH dosyasini okur; ag yok, dosya yazmaz, gizli degisken kullanmaz.
+  - Yalniz verilen JSON/yorum dosyalarini okur; ag yok, gizli degisken kullanmaz; yalniz --tara olay dosyasi yazar.
   - Yorum SABIT sablondur. Degisken yalniz @login (dogrulanmis), #numara ve tur (issue/PR). Yazarin basligi ve govdesi
     HICBIR yerde ciktiya girmez: yalniz dil secimi icin okunur (dis metin veridir, talimat degildir).
   - Soz, tarih, teknik iddia yok (STANDART ilke 1: hedef, soz degil).
@@ -25,6 +27,7 @@ Kit notu: depoya ozgu tek sey MARKER ve SAHIPLER; baska depoda bu ikisini degist
 Kaynak dosya kasitli olarak kod noktalarini TAM SAYI olarak yazar (kacis dizisi yazma araclarinda gercek karaktere donusur).
 """
 import argparse
+import datetime
 import json
 import os
 import re
@@ -35,6 +38,9 @@ MARKER = "<!-- vt-karsilama -->"
 SAHIPLER = frozenset(("alexturkey",))
 LOGIN = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})")
 METIN_TAVANI = 20000   # dil secimi icin okunacak en fazla karakter (regex maliyeti sinirli)
+BASLANGIC = "2026-12-22T00:00:00Z"   # zamanlanmis PR karsilamasi: bundan once acilan PR'a yazilmaz
+PENCERE_GUN = 14                     # bundan eski PR yeniden taranmaz
+ZAMAN = re.compile(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ")
 
 # ---------------------------------------------------------------- yazi sistemi araliklari (kod noktasi)
 HAN = ((0x4E00, 0x9FFF), (0x3400, 0x4DBF))
@@ -334,6 +340,29 @@ def zaten_var(yorumlar_metni):
     return MARKER in (yorumlar_metni or "")
 
 
+def adaylar(prler, simdi):
+    """PR listesinden karsilanacaklarin olay sozlukleri, en eskisi once. Bozuk kayit atlanir (tek kayit digerlerini durdurmaz)."""
+    if not isinstance(prler, list):
+        raise Hata("PR listesi bekleniyordu")
+    alt = max(BASLANGIC, (simdi - datetime.timedelta(days=PENCERE_GUN)).strftime("%Y-%m-%dT%H:%M:%SZ"))
+    secilen = []
+    for pr in prler:
+        zaman = pr.get("created_at") if isinstance(pr, dict) else None
+        if not isinstance(zaman, str) or not ZAMAN.fullmatch(zaman) or zaman < alt:
+            continue
+        depo = ((pr.get("base") or {}).get("repo") or {}) if isinstance(pr.get("base"), dict) else {}
+        ev = {"action": "opened", "repository": {"owner": depo.get("owner")},
+              "pull_request": {k: pr.get(k) for k in ("number", "title", "body", "user", "author_association")}}
+        try:
+            if olay_bilgisi(ev) is None:
+                continue
+        except Hata as e:
+            sys.stderr.write("karsilama: atlandi (gecersiz kayit: %s)\n" % e)
+            continue
+        secilen.append((zaman, ev["pull_request"]["number"], ev))
+    return [ev for _, _, ev in sorted(secilen, key=lambda x: (x[0], x[1]))]
+
+
 def _yaz(metin):
     sys.stdout.buffer.write(metin.encode("utf-8"))
     sys.stdout.buffer.flush()
@@ -346,7 +375,23 @@ def main(argv=None):
     p.add_argument("--konum", help="yazarin profil konumu (varsayilan: KARSILAMA_KONUM ortam degiskeni); yalniz dil ipucu")
     p.add_argument("--yorumlar", help="onceki yorum metinlerinin dosyasi; gizli isaret varsa govde bos")
     p.add_argument("--olay", help="olay JSON yolu (varsayilan: GITHUB_EVENT_PATH)")
+    p.add_argument("--tara", help="PR listesi JSON dosyasi; --cikis-dizini ile birlikte")
+    p.add_argument("--cikis-dizini", help="--tara: olay dosyalarinin yazilacagi klasor")
     a = p.parse_args(argv)
+    if a.tara:
+        try:
+            if not a.cikis_dizini:
+                raise Hata("--cikis-dizini yok")
+            with open(a.tara, encoding="utf-8") as f:
+                liste = adaylar(json.load(f), datetime.datetime.now(datetime.timezone.utc))
+            for sira, ev in enumerate(liste):   # ad siralanabilir: en eski once
+                with open(os.path.join(a.cikis_dizini, "%03d.json" % sira), "w", encoding="utf-8") as f:
+                    json.dump(ev, f)
+        except (Hata, OSError, ValueError) as e:
+            sys.stderr.write("karsilama: HATA %s\n" % e)
+            return 1
+        sys.stderr.write("karsilama: %d aday PR\n" % len(liste))
+        return 0
     yol = a.olay or os.environ.get("GITHUB_EVENT_PATH", "")
     try:
         if not yol:

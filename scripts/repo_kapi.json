@@ -274,6 +274,6 @@
     "SETUP_PYTHON_SHA": "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0"
   },
   "atla": {
-    "KL-09": "UYGULANDI, KISITLI: karsilama.yml pull_request_target kullanir (kullanici karari 2026-11-21: yeni PR/issue'ya sicak karsilama). NEDEN: fork PR'ina yorum yazmak yazma izinli jeton ister, sade pull_request fork'ta salt-okunur. GUVENLI BICIM: PR kodu hic getirilmez (checkout'ta ref/repository/token yok, yalniz taban daldan scripts/karsilama.py), permissions contents:read + issues:write + pull-requests:write, olay metni kabuga girmez, eylemler SHA'ya sabit; tests/denetim/test_ci.py bunu mekanik denetler (tetik listesi, ref yasagi). BEDEL: taban dal kodu yazma izniyle kosar. GEVSEME: karsilama istenmezse dosya silinir (git revert). Diger is akislari (denetim.yml) pull_request, salt-okunur, rapor modu; kit_denetle'nin KL-09 'pull_request_target yok' kurali yalniz bu tek dosya yuzunden kirmizi."
+    "KL-09": "UYGULANDI: hicbir is akisi pull_request_target kullanmaz (2026-12-22; GitHub 12-02'den beri engelliyor). karsilama.yml issue'yu issues tetigiyle, PR'i saatlik zamanlanmis kosuyla karsilar (kullanici karari 2026-11-21); yazma izni yalniz orada (issues, pull-requests), PR kodu getirilmez, olay metni kabuga girmez, eylemler SHA'ya sabit, kosu basina tavan ve cift yorum korumasi; tests/denetim/test_ci.py mekanik denetler. denetim.yml pull_request, salt-okunur; PR kapisi adimi rapor modunda."
   }
 }
