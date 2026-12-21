@@ -325,13 +325,24 @@ def olay_bilgisi(ev):
 TAM_GENISLIK = {0x2C: 0xFF0C, 0x28: 0xFF08, 0x29: 0xFF09}
 
 
-def metin_yap(d, tur, login, n):
+CUMLE_SONU = (". ", chr(0x3002), chr(0x0964) + " ")   # nokta, CJK nokta, Devanagari danda
+
+
+def tesekkur_kismi(s):
+    """PR metninin son cumlesi (kontroller calisacak, bakimci inceleyecek) atilir: kapanmis ya da birlesmis PR'da soylenmez."""
+    i, ayirac = max((s[:-1].rfind(a), a) for a in CUMLE_SONU)   # sondaki nokta sayilmaz
+    return s[:i] + ayirac.rstrip() if i > 0 else s
+
+
+def metin_yap(d, tur, login, n, kapali=False):
     s = METIN[d][0 if tur == "issue" else 1].replace("{login}", login).replace("{n}", str(n))
+    if kapali and tur == "pr":
+        s = tesekkur_kismi(s)
     return s.translate(TAM_GENISLIK) if d in ("zh", "ja") else s
 
 
-def govde_yap(tur, login, n, diller):
-    bloklar = [metin_yap(d, tur, login, n) for d in diller]
+def govde_yap(tur, login, n, diller, kapali=False):
+    bloklar = [metin_yap(d, tur, login, n, kapali) for d in diller]
     return MARKER + "\n" + "\n\n---\n\n".join(bloklar) + "\n"
 
 
@@ -352,7 +363,7 @@ def adaylar(prler, simdi):
             continue
         depo = ((pr.get("base") or {}).get("repo") or {}) if isinstance(pr.get("base"), dict) else {}
         ev = {"action": "opened", "repository": {"owner": depo.get("owner")},
-              "pull_request": {k: pr.get(k) for k in ("number", "title", "body", "user", "author_association")}}
+              "pull_request": {k: pr.get(k) for k in ("number", "title", "body", "user", "author_association", "state")}}
         try:
             if olay_bilgisi(ev) is None:
                 continue
@@ -424,7 +435,8 @@ def main(argv=None):
     konum = a.konum if a.konum is not None else os.environ.get("KARSILAMA_KONUM", "")
     diller, kaynak = diller_kaynak(baslik, govde, konum)
     sys.stderr.write("karsilama: %s #%d diller=%s kaynak=%s\n" % (tur, n, "+".join(diller), kaynak))
-    _yaz(govde_yap(tur, login, n, diller))
+    kapali = tur == "pr" and ev["pull_request"].get("state") == "closed"
+    _yaz(govde_yap(tur, login, n, diller, kapali))
     return 0
 
 

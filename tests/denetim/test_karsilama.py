@@ -420,6 +420,24 @@ class ZamanlanmisTarama(unittest.TestCase):
                  pr_kaydi(3, None), 'bozuk']
         self.assertEqual(self.secilen(liste), [8, 9])
 
+    def test_kapanmis_prde_inceleme_sozu_yok(self):
+        for d in MOD.DILLER:
+            acik, kapali = MOD.metin_yap(d, 'pr', 'yeni', 7), MOD.metin_yap(d, 'pr', 'yeni', 7, kapali=True)
+            self.assertTrue(acik.startswith(kapali) and len(kapali) < len(acik), d)
+            self.assertIn('#7', kapali, d)
+            self.assertIn(kapali[-1], '.' + chr(0x3002) + chr(0x0964), d)
+        self.assertNotIn('review', MOD.metin_yap('en', 'pr', 'yeni', 7, kapali=True))
+        olay = MOD.adaylar([pr_kaydi(9, '2027-01-19T00:00:00Z', state='closed')], self.SIMDI)[0]
+        self.assertEqual(olay['pull_request']['state'], 'closed')
+        with tempfile.TemporaryDirectory() as k:
+            yol = os.path.join(k, 'o.json')
+            with open(yol, 'w', encoding='utf-8') as f:
+                json.dump(olay, f)
+            r = subprocess.run([sys.executable, '-I', '-B', BETIK, '--olay', yol], capture_output=True, timeout=60)
+        self.assertEqual(r.returncode, 0)
+        self.assertNotIn(b'will review', r.stdout)
+        self.assertIn(b'thank you for your pull request #9.', r.stdout)
+
     def test_yayindan_once_acilana_yazilmaz(self):
         simdi = datetime.datetime(2026, 12, 23, tzinfo=datetime.timezone.utc)
         self.assertEqual(self.secilen([pr_kaydi(49, '2026-12-07T15:36:01Z'), pr_kaydi(50, '2026-12-22T10:00:00Z')], simdi), [50])
